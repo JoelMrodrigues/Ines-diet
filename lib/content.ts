@@ -34,6 +34,7 @@ export const nav = [
   { label: "Mes services", href: "#services" },
   { label: "Expertise", href: "#expertise" },
   { label: "Tarifs", href: "#tarifs" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -197,6 +198,53 @@ export const testimonials = [
     author: "Thomas, 41 ans",
   },
 ] as const;
+
+/**
+ * Questions fréquentes.
+ *
+ * Double intérêt : rassurer les visiteurs hésitants, et alimenter le
+ * référencement — Google affiche ces questions directement dans ses
+ * résultats via les données structurées (`components/StructuredData.tsx`).
+ *
+ * ⚠️ Les réponses engagent Inès : à relire avec elle avant la mise en ligne,
+ * en particulier celles qui touchent au remboursement et à l'annulation.
+ */
+export const faq = {
+  title: "Questions fréquentes",
+  subtitle: "Tout ce qu'on me demande avant une première séance.",
+  items: [
+    {
+      question: "Comment se déroule une téléconsultation ?",
+      answer:
+        "Vous recevez un lien de visioconférence par e-mail avant la séance. Aucun logiciel à installer : un navigateur et une connexion suffisent. La consultation se déroule exactement comme au cabinet, depuis chez vous.",
+    },
+    {
+      question: "Les consultations sont-elles remboursées ?",
+      answer:
+        "Les consultations de diététique ne sont pas prises en charge par l'Assurance Maladie, mais de nombreuses mutuelles proposent un forfait annuel. Une facture vous est remise après chaque séance pour en demander le remboursement.",
+    },
+    {
+      question: "Faut-il une ordonnance de mon médecin ?",
+      answer:
+        "Non, vous pouvez prendre rendez-vous directement. Si vous suivez un traitement ou présentez une pathologie particulière, un échange avec votre médecin traitant reste utile pour coordonner le suivi.",
+    },
+    {
+      question: "Combien de séances faut-il prévoir ?",
+      answer:
+        "Cela dépend de vos objectifs. Un bilan initial suivi de trois à quatre consultations de suivi permet généralement d'installer des habitudes durables. Rien n'est imposé : nous ajustons le rythme ensemble.",
+    },
+    {
+      question: "Allez-vous me donner un régime à suivre ?",
+      answer:
+        "Non. Mon travail ne repose pas sur les interdits ni sur des menus imposés, mais sur des changements réalistes, adaptés à votre quotidien, vos goûts et vos contraintes.",
+    },
+    {
+      question: "Comment annuler ou déplacer un rendez-vous ?",
+      answer:
+        "Prévenez-moi au moins 24 h à l'avance par e-mail ou par téléphone, et nous trouverons un autre créneau sans frais.",
+    },
+  ],
+} as const;
 
 /**
  * Textes de la modale de demande de rendez-vous.

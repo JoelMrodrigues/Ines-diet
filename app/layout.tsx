@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Instrument_Serif, Karla } from "next/font/google";
+import { isIndexable, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 
 /* Polices chargées par Next.js : auto-hébergées au build, donc aucune
@@ -26,11 +27,43 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const title = "Inès Basrour — Diététicienne-Nutritionniste en téléconsultation";
+const description =
+  "Diététicienne-nutritionniste diplômée d'État. Accompagnement nutritionnel personnalisé en téléconsultation, partout en France : perte de poids, troubles digestifs, nutrition du sport. Sans régime ni interdit.";
+
 export const metadata: Metadata = {
-  title: "Inès Basrour — Diététicienne-Nutritionniste · Téléconsultation",
-  description:
-    "Diététicienne-nutritionniste diplômée d'État. Accompagnement nutritionnel personnalisé en téléconsultation, partout en France, sans régime ni interdit.",
-     robots: { index: false, follow: false }, // à retirer à la mise en ligne finale
+  /* Base des liens absolus : sans elle, les balises de partage renvoient
+     des chemins relatifs, que les réseaux sociaux ignorent. */
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: title,
+    /* Les autres pages s'affichent « Mentions légales · Inès Basrour ». */
+    template: "%s · Inès Basrour",
+  },
+  description,
+  applicationName: "Inès Basrour",
+  authors: [{ name: "Inès Basrour" }],
+  keywords: [
+    "diététicienne",
+    "nutritionniste",
+    "téléconsultation",
+    "diététicienne en ligne",
+    "rééquilibrage alimentaire",
+    "nutrition du sport",
+    "troubles digestifs",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: siteUrl,
+    siteName: "Inès Basrour",
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image", title, description },
+  /* Un seul réglage pilote l'indexation : voir `lib/site-config.ts`. */
+  robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({

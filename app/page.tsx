@@ -2,16 +2,19 @@ import BookingProvider from "@/components/booking/BookingProvider";
 import About from "@/components/About";
 import Cta from "@/components/Cta";
 import Expertise from "@/components/Expertise";
+import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Highlights from "@/components/Highlights";
 import Services from "@/components/Services";
+import StructuredData from "@/components/StructuredData";
 import Testimonials from "@/components/Testimonials";
 
 export default function HomePage() {
   return (
     <BookingProvider>
+      <StructuredData />
       <Header />
       <main id="contenu">
         <Hero />
@@ -20,6 +23,7 @@ export default function HomePage() {
         <Expertise />
         <Services />
         <Testimonials />
+        <Faq />
         <Cta />
       </main>
       <Footer />

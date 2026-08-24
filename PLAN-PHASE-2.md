@@ -91,23 +91,36 @@ Contrainte : aucune bibliothèque d'animation (Framer Motion pèse ~50 Ko). CSS 
 
 ---
 
-## Étape 3 — Finitions professionnelles
+## Étape 3 — Finitions professionnelles ✅
 
-À traiter dans cet ordre.
+1. ~~**Alléger les photos**~~ — **inutile, vérifié.** Le plan supposait qu'il
+   fallait convertir les PNG en WebP. Mesure faite : `next/image` convertit
+   déjà les images à la volée et sert **70 Ko au lieu de 736 Ko** aux
+   navigateurs modernes, en repliant automatiquement sur le PNG pour les
+   anciens. Les visiteurs n'ont donc rien à gagner à une conversion.
+   Seul reliquat : les 2,4 Mo de fichiers sources dans le dépôt. Sans effet
+   sur la vitesse du site, à traiter seulement si le dépôt devient lourd.
+2. ✅ **Favicon et icônes** — `app/icon.svg` pour les navigateurs,
+   `app/apple-icon.tsx` pour l'écran d'accueil iPhone (iOS refuse le SVG, le
+   PNG est donc généré au build).
+3. ✅ **Partage sur les réseaux** — `app/opengraph-image.tsx` génère la
+   vignette 1200 × 630 affichée sur Instagram, WhatsApp ou LinkedIn.
+4. ✅ **Référencement** — `metadataBase`, mots-clés, `sitemap.ts`, `robots.ts`
+   et données structurées schema.org (`Dietitian` + `FAQPage`) dans
+   `components/StructuredData.tsx`.
+5. ✅ **Section FAQ** — six questions, en accordéon `<details>`/`<summary>`
+   natif, sans JavaScript. Reprises dans les données structurées : Google peut
+   les afficher directement dans ses résultats.
 
-1. **Alléger les photos** — les PNG pèsent jusqu'à 736 Ko. Conversion en WebP :
-   environ 10 fois moins lourd, sans perte visible. Gain direct sur le temps de
-   chargement, critère de classement Google.
-2. **Favicon et icônes** — absents aujourd'hui, l'onglet du navigateur affiche
-   une icône générique.
-3. **Partage sur les réseaux** — balises Open Graph, pour qu'un lien partagé sur
-   Instagram ou WhatsApp affiche une vignette propre plutôt qu'un rectangle vide.
-4. **Référencement** — `metadataBase`, `sitemap.ts`, `robots.ts`, et données
-   structurées schema.org (type `Dietitian`) pour que Google comprenne l'activité.
-   → À confier à l'agent `seo`.
-5. **Section FAQ** — questions fréquentes (remboursement mutuelle, déroulé d'une
-   téléconsultation, annulation). Rassure les visiteurs hésitants et apporte du
-   contenu utile au référencement.
+### Un seul interrupteur pour la mise en ligne
+
+Le risque d'oublier le `noindex` est écarté : `lib/site-config.ts` centralise
+le réglage. Tant que `NEXT_PUBLIC_SITE_INDEXABLE` ne vaut pas `"true"`, la
+balise `robots` des pages **et** le fichier `robots.txt` interdisent tous deux
+le référencement. Impossible d'avoir des consignes contradictoires.
+
+👉 Le jour du lancement : définir `NEXT_PUBLIC_SITE_INDEXABLE=true` et
+`NEXT_PUBLIC_SITE_URL` chez l'hébergeur. Rien d'autre à toucher.
 
 ---
 
@@ -130,13 +143,12 @@ ligne — sinon le site n'apparaîtra jamais dans Google.
 
 ---
 
-## Ordre de travail proposé
+## Avancement
 
-1. Composant `Modal` accessible **(1.1)**
-2. Formulaire + envoi e-mail **(1.2 → 1.5)** ← le site devient utile ici
-3. Animations **(étape 2)**
-4. Finitions **(étape 3)**
-5. Relecture `qa-securite` avant toute mise en ligne
-
-Chaque étape est livrable indépendamment : on peut s'arrêter après la 2 et avoir
-déjà un site pleinement fonctionnel.
+1. ✅ Composant `Modal` accessible **(1.1)**
+2. ✅ Formulaire, validation serveur, anti-spam **(1.2 → 1.5)**
+3. ✅ Animations **(étape 2)**
+4. ✅ Finitions **(étape 3)**
+5. ⬜ Correctifs après relecture
+6. ⬜ Branchement de l'envoi d'e-mail — **volontairement gardé pour la fin**
+7. ⬜ Relecture `qa-securite` finale avant mise en ligne

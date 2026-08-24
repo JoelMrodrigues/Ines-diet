@@ -41,11 +41,27 @@ discret si son `src` vaut `null` : le site ne casse jamais faute d'image.
 - [ ] Phase 2 — modales, animations
 - [ ] Phase 3 — espace patient : demande de consultation, profil, suivi
 
+## Variables d'environnement
+
+Copier `.env.example` en `.env.local`. Aucune n'est obligatoire en
+développement : le site fonctionne avec les valeurs par défaut.
+
+| Variable                      | Rôle                                                     |
+| ----------------------------- | -------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`        | Adresse publique, pour les liens de partage et le sitemap |
+| `NEXT_PUBLIC_SITE_INDEXABLE`  | `true` autorise Google à référencer le site               |
+
 ## Avant la mise en ligne
 
-- Retirer `robots: { index: false }` de `app/layout.tsx`.
+- Définir `NEXT_PUBLIC_SITE_INDEXABLE=true` et `NEXT_PUBLIC_SITE_URL` chez
+  l'hébergeur. **C'est le seul geste** : ce réglage pilote à la fois la balise
+  `robots` des pages et le fichier `robots.txt` (voir `lib/site-config.ts`).
 - Compléter les pages légales (mentions, confidentialité, CGV).
+- Faire relire les réponses de la FAQ par Inès — elles l'engagent, notamment
+  sur le remboursement et l'annulation.
 - Vérifier les droits d'utilisation des photos (voir `public/images/A_LIRE.md`).
+- Brancher l'envoi des demandes de rendez-vous par e-mail (voir le repère
+  `🚧` dans `app/actions/booking.ts`).
 
 ## Règles du projet
 
