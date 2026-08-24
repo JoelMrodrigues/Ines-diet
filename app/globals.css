@@ -45,7 +45,7 @@
   --font-sans: var(--font-karla), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  /* Ombre de la carte flottante « +400 patients » */
+  /* Ombre douce des cartes détachées du fond */
   --shadow-card: 0 8px 24px rgba(60, 50, 30, 0.08);
 }
 
@@ -141,25 +141,18 @@ dialog::backdrop {
     background: repeating-linear-gradient(45deg, #e9e3d6 0 9px, #f3eee4 9px 18px);
   }
 
-  /* Apparition au défilement — piloté par le composant `ui/Reveal`. */
+  /* Apparition au défilement — piloté par le composant `ui/Reveal`.
+     Le contenu est visible par défaut : seule la classe `is-hidden`, posée
+     par JavaScript sur les blocs encore sous l'écran, le masque. Si le
+     script ne s'exécute pas, rien n'est jamais caché. */
   .reveal {
-    opacity: 0;
-    transform: translateY(14px);
     transition:
       opacity 600ms ease-out,
       transform 600ms ease-out;
   }
 
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* Filet de sécurité : sans JavaScript, aucun contenu ne doit rester caché. */
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-    }
+  .reveal.is-hidden {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }

@@ -17,8 +17,11 @@ type FieldProps = {
   }) => ReactNode;
 };
 
+/* Le texte indicatif reste opaque : les placeholders portent ici de
+   l'information utile (format du téléphone, exemple de disponibilités) et
+   doivent donc respecter le contraste minimum de 4,5:1. */
 const inputStyles =
-  "w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 transition-colors focus:border-forest";
+  "w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted transition-colors focus:border-forest";
 
 /**
  * Enveloppe un champ de formulaire : étiquette, aide, message d'erreur.

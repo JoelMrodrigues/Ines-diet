@@ -12,6 +12,8 @@ type ButtonProps = {
   size?: Size;
   className?: string;
   onClick?: () => void;
+  /** `"dialog"` sur un bouton qui ouvre une fenêtre modale. */
+  ariaHasPopup?: "dialog";
 };
 
 const base = "inline-flex items-center justify-center rounded-full text-center transition-colors";
@@ -38,6 +40,7 @@ export default function Button({
   size = "md",
   className = "",
   onClick,
+  ariaHasPopup,
 }: ButtonProps) {
   const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
 
@@ -46,7 +49,7 @@ export default function Button({
      d'écran et au clic droit « ouvrir dans un nouvel onglet ». */
   if (!href) {
     return (
-      <button type="button" onClick={onClick} className={classes}>
+      <button type="button" onClick={onClick} aria-haspopup={ariaHasPopup} className={classes}>
         {children}
       </button>
     );

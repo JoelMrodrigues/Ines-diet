@@ -1,6 +1,5 @@
 import { services } from "@/lib/content";
 import BookingButton from "@/components/booking/BookingButton";
-import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Figure from "@/components/ui/Figure";
 import Reveal from "@/components/ui/Reveal";
@@ -11,21 +10,19 @@ export default function Services() {
     <section id="services" aria-labelledby="tarifs" className="scroll-mt-24">
       <Container className="py-14">
         <Reveal>
-          <div className="mb-7 flex flex-wrap items-baseline justify-between gap-4">
-            {/* `tarifs` : le lien « Tarifs » du menu mène ici, les prix étant sur les cartes */}
-            <h2 id="tarifs" className="scroll-mt-24 font-serif text-[30px] md:text-4xl">
-              {services.title}
-            </h2>
-            <Button href={services.browse.href} variant="secondary" size="sm">
-              {services.browse.label}
-            </Button>
-          </div>
+          {/* `tarifs` : le lien « Tarifs » du menu mène ici, les prix étant sur les cartes */}
+          <h2 id="tarifs" className="mb-7 scroll-mt-24 font-serif text-[30px] md:text-4xl">
+            {services.title}
+          </h2>
         </Reveal>
 
         <ul className="grid gap-5 md:grid-cols-3">
           {services.items.map((item, i) => (
             <li key={item.title}>
-              <Reveal delay={i * 100}>
+              {/* `h-full` doit être porté par `Reveal` : c'est lui l'enfant direct
+                  du <li> étiré par la grille. Sans cela, les cartes d'une même
+                  ligne n'ont plus la même hauteur. */}
+              <Reveal delay={i * 100} className="h-full">
                 <div className="flex h-full flex-col rounded-[20px] border border-line bg-white p-[18px] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card">
                   <Figure
                     src={item.image.src}

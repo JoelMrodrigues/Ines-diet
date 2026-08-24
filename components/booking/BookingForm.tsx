@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { submitBooking } from "@/app/actions/booking";
 import { BOOKING_INITIAL_STATE, LIMITS } from "@/lib/booking";
 import { booking } from "@/lib/content";
@@ -13,10 +13,29 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
      `pending`, qui passe à `true` pendant tout l'envoi. */
   const [state, formAction, pending] = useActionState(submitBooking, BOOKING_INITIAL_STATE);
 
+  const successRef = useRef<HTMLHeadingElement>(null);
+  const errorRef = useRef<HTMLParagraphElement>(null);
+
+  /* Après un envoi, le bouton qui portait le focus disparaît ou reste en
+     place sans lien avec ce qui a changé : le focus retomberait sur le corps
+     de page, laissant un utilisateur au clavier perdu au milieu de la
+     modale. On le déplace donc sur le message concerné, qui devient aussi le
+     point de lecture des lecteurs d'écran. */
+  useEffect(() => {
+    if (state.status === "success") successRef.current?.focus();
+    else if (state.status === "error") errorRef.current?.focus();
+  }, [state]);
+
   if (state.status === "success") {
     return (
-      <div className="text-center" role="status">
-        <h3 className="mb-2 font-serif text-2xl">{booking.success.title}</h3>
+      <div className="text-center">
+        <h3
+          ref={successRef}
+          tabIndex={-1}
+          className="mb-2 font-serif text-2xl outline-none"
+        >
+          {booking.success.title}
+        </h3>
         <p className="mb-6 text-[15px] leading-[1.6] text-ink-soft">{booking.success.text}</p>
         <button
           type="button"
@@ -36,17 +55,31 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
     <form action={formAction} className="space-y-4" noValidate>
       {/* Message général d'erreur, annoncé aux lecteurs d'écran */}
       {state.status === "error" && state.message && (
-        <p role="alert" className="rounded-xl bg-error-soft px-4 py-3 text-[14px] text-error">
+        <p
+          ref={errorRef}
+          tabIndex={-1}
+          role="alert"
+          className="rounded-xl bg-error-soft px-4 py-3 text-[14px] text-error outline-none"
+        >
           {state.message}
           {!state.errors && <span className="mt-1 block text-ink-soft">{booking.fallback}</span>}
         </p>
       )}
 
       {/* Champ piège anti-robot : hors écran et ignoré des lecteurs d'écran.
-          Un humain ne le voit pas, donc ne le remplit jamais. */}
+          Nommé « company-ref » et non « website » : ce dernier est un nom que
+          les gestionnaires de mots de passe remplissent volontiers, ce qui
+          ferait passer un vrai patient pour un robot — et perdre sa demande
+          en silence. `new-password` décourage aussi l'autoremplissage. */}
       <div aria-hidden="true" className="absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden">
-        <label htmlFor="website">Ne pas remplir</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="company-ref">Ne pas remplir</label>
+        <input
+          id="company-ref"
+          name="company-ref"
+          type="text"
+          tabIndex={-1}
+          autoComplete="new-password"
+        />
       </div>
 
       <Field id="name" label={fields.name.label} error={errors.name}>
@@ -140,9 +173,9 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
             type="checkbox"
             required
             aria-invalid={Boolean(errors.consent)}
-            aria-describedby={
-              [errors.consent ? "consent-error" : null, "consent-hint"].filter(Boolean).join(" ")
-            }
+            aria-describedby={[errors.consent ? "consent-error" : null, "consent-hint"]
+              .filter(Boolean)
+              .join(" ")}
             className="mt-[3px] h-[18px] w-[18px] shrink-0 accent-forest"
           />
           <label htmlFor="consent" className="text-[14px] leading-[1.5] text-ink-soft">
@@ -150,7 +183,17 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
           </label>
         </div>
         <p id="consent-hint" className="mt-2 text-[13px] leading-[1.5] text-ink-muted">
-          {fields.consent.hint}
+          {fields.consent.hint}{" "}
+          {/* Un consentement RGPD doit être « éclairé » : la personne doit
+              pouvoir consulter l'information avant d'accepter. */}
+          <a
+            href={fields.consent.linkHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            {fields.consent.linkLabel}
+          </a>
         </p>
         {errors.consent && (
           <p id="consent-error" role="alert" className="mt-[6px] text-[13px] font-medium text-error">

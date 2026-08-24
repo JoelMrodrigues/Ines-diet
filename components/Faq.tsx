@@ -28,7 +28,9 @@ export default function Faq() {
             {faq.items.map((item, i) => (
               <Reveal key={item.question} delay={i * 60}>
                 <details className="group rounded-2xl border border-line bg-cream px-5 py-4 transition-colors open:border-line-button">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold marker:content-none">
+                  {/* Trois règles pour masquer le triangle par défaut : Safari
+                      ancien n'obéit qu'à la dernière. */}
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold marker:content-none [&::-webkit-details-marker]:hidden">
                     {item.question}
                     {/* Chevron qui pivote à l'ouverture */}
                     <svg

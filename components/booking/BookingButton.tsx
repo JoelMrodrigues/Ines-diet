@@ -36,6 +36,8 @@ export default function BookingButton({
       variant={style}
       size={size}
       className={className}
+      /* Annonce aux lecteurs d'écran qu'une fenêtre va s'ouvrir. */
+      ariaHasPopup="dialog"
       onClick={() => {
         onOpen?.();
         open(variant);

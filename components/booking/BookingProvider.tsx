@@ -60,7 +60,8 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                 type="button"
                 onClick={close}
                 aria-label={booking.closeLabel}
-                className="-mr-2 -mt-1 shrink-0 rounded-full p-2 text-ink-muted transition-colors hover:bg-sand hover:text-ink"
+                /* `p-3` : zone tactile de 44 px, confortable au doigt. */
+                className="-mr-2 -mt-2 shrink-0 rounded-full p-3 text-ink-muted transition-colors hover:bg-sand hover:text-ink"
               >
                 <svg
                   width="18"

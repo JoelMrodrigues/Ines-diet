@@ -53,15 +53,38 @@ développement : le site fonctionne avec les valeurs par défaut.
 
 ## Avant la mise en ligne
 
-- Définir `NEXT_PUBLIC_SITE_INDEXABLE=true` et `NEXT_PUBLIC_SITE_URL` chez
-  l'hébergeur. **C'est le seul geste** : ce réglage pilote à la fois la balise
-  `robots` des pages et le fichier `robots.txt` (voir `lib/site-config.ts`).
-- Compléter les pages légales (mentions, confidentialité, CGV).
-- Faire relire les réponses de la FAQ par Inès — elles l'engagent, notamment
-  sur le remboursement et l'annulation.
-- Vérifier les droits d'utilisation des photos (voir `public/images/A_LIRE.md`).
-- Brancher l'envoi des demandes de rendez-vous par e-mail (voir le repère
-  `🚧` dans `app/actions/booking.ts`).
+### Bloquants
+
+- [ ] **Brancher l'envoi des demandes de rendez-vous** (repère `🚧` dans
+      `app/actions/booking.ts`). En l'état, le formulaire annonce « Demande
+      envoyée » alors que personne ne reçoit rien : chaque patient est perdu.
+- [ ] **Témoignages** (`lib/content.ts`) — ceux affichés viennent de la
+      maquette, ce sont des exemples. Publier de faux avis attribués à des
+      personnes nommées est une pratique commerciale trompeuse. Les remplacer
+      par de vrais avis avec accord écrit, ou retirer la section.
+- [ ] **Mentions légales et CGV** — n° ADELI, SIRET, adresse, hébergeur.
+      Obligatoire (LCEN art. 6-III).
+- [ ] **Politique de confidentialité** — la trame est écrite, il reste
+      l'identité et l'adresse e-mail de contact d'Inès à renseigner.
+
+### À renseigner
+
+- [ ] Liens Instagram et LinkedIn réels (`lib/content.ts` → `site.social`) —
+      ils pointent aujourd'hui vers les pages d'accueil des plateformes.
+- [ ] Adresse e-mail de secours affichée si l'envoi échoue
+      (`lib/content.ts` → `booking.fallback`).
+- [ ] Faire relire les réponses de la FAQ par Inès : elles l'engagent,
+      notamment sur le remboursement et l'annulation.
+- [ ] Vérifier les droits d'utilisation des photos
+      (voir `public/images/A_LIRE.md`).
+
+### Le jour du lancement
+
+- [ ] Définir `NEXT_PUBLIC_SITE_INDEXABLE=true` et `NEXT_PUBLIC_SITE_URL` chez
+      l'hébergeur. **C'est le seul geste côté code** : ce réglage pilote à la
+      fois la balise `robots` des pages et le fichier `robots.txt`
+      (voir `lib/site-config.ts`).
+- [ ] Relecture finale par l'agent `qa-securite`.
 
 ## Règles du projet
 

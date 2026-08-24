@@ -3,7 +3,8 @@ import LegalPage from "@/components/LegalPage";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: `Mentions légales — ${site.name}`,
+  title: { absolute: `Mentions légales · ${site.name}` },
+  alternates: { canonical: "/mentions-legales" },
   robots: { index: false },
 };
 

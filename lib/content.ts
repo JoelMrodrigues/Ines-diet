@@ -17,7 +17,13 @@
 
 export const site = {
   name: "Inès Basrour",
-  year: 2026,
+  /* Calculée à l'affichage : une année écrite en dur devient fausse au
+     1ᵉʳ janvier suivant, sans que personne ne le remarque. */
+  get year() {
+    return new Date().getFullYear();
+  },
+  /* ⚠️ À REMPLACER par les vrais profils, ou à retirer : ces adresses mènent
+     aujourd'hui aux pages d'accueil des plateformes, pas à Inès. */
   social: [
     { label: "Instagram", href: "https://www.instagram.com/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
@@ -38,11 +44,11 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-/** Liens des boutons d'action. En phase 3, ils pointeront vers les vraies pages. */
+/** Libellés des boutons d'action : tous ouvrent la modale de rendez-vous. */
 export const cta = {
-  book: { label: "Prendre rendez-vous", href: "#contact" },
-  bookHero: { label: "Réserver ma téléconsultation", href: "#contact" },
-  profile: { label: "Renseigner mon profil", href: "#contact" },
+  book: { label: "Prendre rendez-vous" },
+  bookHero: { label: "Réserver ma téléconsultation" },
+  profile: { label: "Renseigner mon profil" },
 } as const;
 
 export const hero = {
@@ -147,14 +153,13 @@ export const expertise = {
 
 export const services = {
   title: "Mes services",
-  browse: { label: "Parcourir les services", href: "#services" },
   items: [
     {
       title: "Consultation Initiale",
       text: "Bilan complet : habitudes, antécédents, objectifs. On pose les bases ensemble.",
       meta: "1 h · visio",
       price: "35 €",
-      action: { label: "Réserver", href: "#contact" },
+      action: { label: "Réserver" },
       image: {
         src: "/images/service-consultation-initiale.png",
         alt: "Main prenant des notes sur un bloc",
@@ -166,7 +171,7 @@ export const services = {
       text: "Forfait de séances et messagerie : je reste disponible entre les rendez-vous.",
       meta: "Forfait complet",
       price: "125 €",
-      action: { label: "Voir l'ensemble des séances", href: "#contact" },
+      action: { label: "Voir l'ensemble des séances" },
       image: {
         src: "/images/service-support-illimite.png",
         alt: "Personne consultant une application sur smartphone",
@@ -178,7 +183,7 @@ export const services = {
       text: "Points d'étape réguliers : on ajuste le plan selon vos résultats et vos envies.",
       meta: "45 min · visio",
       price: "40 €",
-      action: { label: "Réserver", href: "#contact" },
+      action: { label: "Réserver" },
       image: {
         src: "/images/service-consultation-suivi.png",
         alt: "Calendrier mensuel posé sur un plan de travail",
@@ -188,6 +193,19 @@ export const services = {
   ],
 } as const;
 
+/**
+ * ⚠️ AVERTISSEMENT — À TRAITER AVANT LA MISE EN LIGNE.
+ *
+ * Ces deux témoignages proviennent de la maquette : ce sont des exemples,
+ * pas de vrais avis. Publier des témoignages inventés attribués à des
+ * personnes nommées constitue une pratique commerciale trompeuse
+ * (article L.121-2 du code de la consommation), particulièrement sensible
+ * pour une professionnelle de santé.
+ *
+ * Deux options : les remplacer par de vrais avis recueillis avec l'accord
+ * écrit des patients, ou retirer la section (`<Testimonials />` dans
+ * `app/page.tsx`).
+ */
 export const testimonials = [
   {
     quote: "« J'ai enfin arrêté de compter les calories. Inès m'a appris à écouter ma faim. »",
@@ -287,6 +305,8 @@ export const booking = {
       label:
         "J'accepte que mes coordonnées soient utilisées pour être recontacté·e au sujet de ma demande.",
       hint: "Vos informations servent uniquement à organiser ce rendez-vous et ne sont transmises à personne.",
+      linkLabel: "En savoir plus",
+      linkHref: "/politique-de-confidentialite",
     },
   },
   submit: { idle: "Envoyer ma demande", pending: "Envoi en cours…" },
@@ -295,8 +315,9 @@ export const booking = {
     text: "Merci ! Je reviens vers vous sous 24 h pour convenir d'un créneau.",
     close: "Fermer",
   },
-  /* Affiché si l'envoi échoue, pour ne jamais laisser un patient sans recours. */
-  fallback: "Si le problème persiste, écrivez-moi directement à contact@ines-diet.fr.",
+  /* Affiché si l'envoi échoue, pour ne jamais laisser un patient sans recours.
+     ⚠️ À REMPLACER par la vraie adresse d'Inès : c'est le seul recours proposé. */
+  fallback: "Si le problème persiste, écrivez-moi directement à contact@ines-basrour.fr.",
   optionalMark: "facultatif",
   closeLabel: "Fermer la fenêtre",
 } as const;

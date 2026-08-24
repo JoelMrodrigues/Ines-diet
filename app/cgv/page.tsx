@@ -3,7 +3,8 @@ import LegalPage from "@/components/LegalPage";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: `Conditions générales — ${site.name}`,
+  title: { absolute: `Conditions générales · ${site.name}` },
+  alternates: { canonical: "/cgv" },
   robots: { index: false },
 };
 

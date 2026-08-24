@@ -1,11 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import {
-  type BookingState,
-  type BookingValues,
-  validateBooking,
-} from "@/lib/booking";
+import { type BookingState, type BookingValues, validateBooking } from "@/lib/booking";
 
 /* ------------------------------------------------------------------
    Limitation de débit (« rate limiting »)
@@ -19,7 +15,7 @@ import {
    site vitrine ; en cas de trafic important, il faudra un stockage
    partagé (Redis, Upstash).
 ------------------------------------------------------------------- */
-const RATE_LIMIT = { maxRequests: 3, windowMs: 60 * 60 * 1000 } as const;
+const RATE_LIMIT = { maxRequests: 5, windowMs: 60 * 60 * 1000 } as const;
 const requestLog = new Map<string, number[]>();
 
 function isRateLimited(ip: string): boolean {
@@ -46,13 +42,35 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+/**
+ * Identifie le visiteur pour le quota.
+ *
+ * `x-forwarded-for` est une liste construite au fil des relais :
+ * `client, proxy1, proxy2`. Le début est fourni par le client et se falsifie
+ * trivialement — un robot qui change de valeur à chaque envoi annulerait le
+ * quota. Seule la **dernière** entrée est écrite par le relais le plus proche
+ * du serveur, donc la seule que l'on puisse considérer comme fiable.
+ */
 async function getClientIp(): Promise<string> {
   const headerList = await headers();
-  /* `x-forwarded-for` peut contenir une chaîne de relais : la première
-     adresse est celle du visiteur. */
+
+  /* En-tête posé par la plateforme d'hébergement : le plus sûr quand il existe. */
+  const platformIp = headerList.get("x-real-ip") ?? headerList.get("cf-connecting-ip");
+  if (platformIp) return platformIp.trim();
+
   const forwarded = headerList.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return headerList.get("x-real-ip") ?? "inconnue";
+  if (forwarded) {
+    const chain = forwarded.split(",");
+    return chain[chain.length - 1].trim();
+  }
+
+  return "inconnue";
+}
+
+/** Un champ de formulaire peut contenir un fichier : seul le texte nous intéresse. */
+function readField(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value : "";
 }
 
 /**
@@ -61,29 +79,42 @@ async function getClientIp(): Promise<string> {
  * S'exécute uniquement sur le serveur : aucune clé ni logique sensible
  * n'atteint le navigateur.
  *
- * 🚧 ÉTAPE SUIVANTE — l'envoi réel n'est pas encore branché. Pour l'instant
- * la demande validée est écrite dans la console du serveur (visible dans le
- * terminal `npm run dev`), ce qui permet de vérifier toute la chaîne. Le
- * branchement de l'envoi d'e-mail (Resend) se fera à la fin de la phase 2 :
- * il suffira de remplacer le bloc `console.info` ci-dessous.
+ * 🚧 ÉTAPE SUIVANTE — l'envoi réel n'est pas encore branché. En développement,
+ * la demande validée s'affiche dans le terminal `npm run dev`, ce qui permet
+ * de vérifier toute la chaîne. En production, rien n'est journalisé : des
+ * coordonnées en clair dans les logs de l'hébergeur constitueraient un
+ * traitement de données personnelles non déclaré, à durée de conservation
+ * non maîtrisée.
+ *
+ * ⚠️ Tant que ce branchement n'est pas fait, le formulaire annonce un succès
+ * sans que personne ne reçoive la demande. À traiter AVANT toute mise en ligne.
  */
 export async function submitBooking(
   _previousState: BookingState,
   formData: FormData,
 ): Promise<BookingState> {
   const values: Partial<BookingValues> = {
-    name: String(formData.get("name") ?? ""),
-    email: String(formData.get("email") ?? ""),
-    phone: String(formData.get("phone") ?? ""),
-    availability: String(formData.get("availability") ?? ""),
-    message: String(formData.get("message") ?? ""),
-    consent: String(formData.get("consent") ?? ""),
+    name: readField(formData, "name"),
+    email: readField(formData, "email"),
+    phone: readField(formData, "phone"),
+    availability: readField(formData, "availability"),
+    message: readField(formData, "message"),
+    consent: readField(formData, "consent"),
   };
 
-  /* Champ piège : invisible à l'écran, donc jamais rempli par un humain.
-     S'il contient quelque chose, c'est un robot. On répond « succès » sans
-     rien traiter : inutile de lui indiquer qu'il a été repéré. */
-  if (String(formData.get("website") ?? "").trim() !== "") {
+  /* Le quota est vérifié EN PREMIER, avant le piège à robots et la
+     validation : sinon il suffirait d'envoyer des données invalides pour
+     marteler le serveur sans jamais faire avancer le compteur. */
+  const rateLimited = isRateLimited(await getClientIp());
+
+  /* Champ piège : hors écran, donc jamais rempli par un humain. S'il contient
+     quelque chose, c'est un robot. On répond « succès » sans rien traiter :
+     inutile de lui indiquer qu'il a été repéré.
+     La trace serveur permet de détecter d'éventuels faux positifs — un
+     gestionnaire de mots de passe qui remplirait le champ ferait perdre une
+     vraie demande, en silence. */
+  if (readField(formData, "company-ref").trim() !== "") {
+    console.warn("[rendez-vous] piège anti-robot déclenché");
     return { status: "success" };
   }
 
@@ -98,7 +129,7 @@ export async function submitBooking(
     };
   }
 
-  if (isRateLimited(await getClientIp())) {
+  if (rateLimited) {
     return {
       status: "error",
       message:
@@ -109,13 +140,15 @@ export async function submitBooking(
 
   // ────────────────────────────────────────────────────────────────
   // 🚧 À REMPLACER par l'envoi d'e-mail (Resend) en fin de phase 2.
-  console.info("[demande de rendez-vous]", {
-    name: values.name?.trim(),
-    email: values.email?.trim(),
-    phone: values.phone?.trim() || "(non renseigné)",
-    availability: values.availability?.trim() || "(non renseigné)",
-    message: values.message?.trim() || "(aucun)",
-  });
+  if (process.env.NODE_ENV !== "production") {
+    console.info("[rendez-vous] demande valide reçue", {
+      name: values.name?.trim(),
+      email: values.email?.trim(),
+      phone: values.phone?.trim() || "(non renseigné)",
+      availability: values.availability?.trim() || "(non renseigné)",
+      message: values.message?.trim() || "(aucun)",
+    });
+  }
   // ────────────────────────────────────────────────────────────────
 
   return { status: "success" };

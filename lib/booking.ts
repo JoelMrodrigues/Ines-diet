@@ -45,12 +45,24 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /** Un numéro français, avec ou sans espaces, points ou indicatif +33. */
 const PHONE_PATTERN = /^(?:\+33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$/;
 
+/**
+ * Retire les retours à la ligne d'une valeur.
+ *
+ * Indispensable avant que `name` et `email` ne soient réinjectés dans les
+ * en-têtes d'un e-mail : un retour à la ligne y permettrait d'ajouter des
+ * destinataires cachés (injection d'en-tête). On assainit dès la validation,
+ * pour ne pas dépendre du souvenir de le faire plus tard.
+ */
+function singleLine(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
 export function validateBooking(values: Partial<BookingValues>): BookingErrors {
   const errors: BookingErrors = {};
-  const name = values.name?.trim() ?? "";
-  const email = values.email?.trim() ?? "";
-  const phone = values.phone?.trim() ?? "";
-  const availability = values.availability?.trim() ?? "";
+  const name = singleLine(values.name ?? "");
+  const email = singleLine(values.email ?? "");
+  const phone = singleLine(values.phone ?? "");
+  const availability = singleLine(values.availability ?? "");
   const message = values.message?.trim() ?? "";
 
   if (name.length < 2) {

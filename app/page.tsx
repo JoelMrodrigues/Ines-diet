@@ -16,7 +16,9 @@ export default function HomePage() {
     <BookingProvider>
       <StructuredData />
       <Header />
-      <main id="contenu">
+      {/* `tabIndex={-1}` : sans lui, Safari ignore le lien d'évitement et le
+          focus ne se déplace pas sur le contenu. */}
+      <main id="contenu" tabIndex={-1} className="scroll-mt-24 outline-none">
         <Hero />
         <Highlights />
         <About />

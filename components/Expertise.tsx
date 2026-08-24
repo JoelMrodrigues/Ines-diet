@@ -27,7 +27,9 @@ export default function Expertise() {
           <ul className="grid gap-[18px] text-left sm:grid-cols-2 lg:grid-cols-4">
             {expertise.items.map((item, i) => (
               <li key={item.title}>
-                <Reveal delay={i * 90}>
+                {/* `h-full` sur `Reveal` : sans cela, les cartes d'une même
+                    ligne perdent leur hauteur commune. */}
+                <Reveal delay={i * 90} className="h-full">
                   {/* Léger soulèvement au survol : discret, sans clignotement. */}
                   <div
                     className={`h-full rounded-[18px] p-4 transition-transform duration-200 hover:-translate-y-1 ${tones[item.tone]}`}
