@@ -75,11 +75,41 @@
     border-radius: 4px;
   }
 
+  /* Respect du réglage système « animations réduites » (migraines, troubles
+     vestibulaires) : on neutralise tout mouvement, partout, d'un coup. */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
+}
+
+/* ------------------------------------------------------------------
+   Modale
+------------------------------------------------------------------- */
+
+/* Le navigateur centre une <dialog> grâce à `margin: auto`. Le reset de
+   Tailwind remet toutes les marges à zéro, ce qui la collait en haut à
+   gauche : on rétablit le centrage. */
+dialog {
+  margin: auto;
+}
+
+/* Le voile grisé derrière la modale.
+   La couleur est écrite en dur, sans variable CSS : le pseudo-élément
+   `::backdrop` n'hérite pas des variables du document dans plusieurs
+   navigateurs, un `var(--color-ink)` y serait donc ignoré. */
+dialog::backdrop {
+  background-color: rgba(35, 37, 32, 0.55);
+  backdrop-filter: blur(2px);
 }
 
 /* Ouverture de la modale : apparition douce, désactivée si le visiteur a
@@ -109,5 +139,27 @@
   /* Zone hachurée qui remplace les photos en attendant les vraies images */
   .placeholder-stripes {
     background: repeating-linear-gradient(45deg, #e9e3d6 0 9px, #f3eee4 9px 18px);
+  }
+
+  /* Apparition au défilement — piloté par le composant `ui/Reveal`. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms ease-out;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Filet de sécurité : sans JavaScript, aucun contenu ne doit rester caché. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
   }
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { contact, cta } from "@/lib/content";
 import BookingButton from "@/components/booking/BookingButton";
+import Reveal from "@/components/ui/Reveal";
 
 /**
  * Bloc d'appel à l'action : carte claire posée sur une photo de fond.
@@ -10,7 +11,7 @@ export default function Cta() {
   const background = contact.image.src;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-6">
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24">
       <div className="relative mx-auto max-w-[1080px] overflow-hidden bg-forest">
         {background && (
           <Image
@@ -22,7 +23,7 @@ export default function Cta() {
           />
         )}
 
-        <div className="relative flex justify-center px-6 py-14 md:px-11 md:py-[70px]">
+        <Reveal className="relative flex justify-center px-6 py-14 md:px-11 md:py-[70px]">
           <div className="w-full max-w-[640px] rounded-3xl bg-cream px-6 py-9 text-center md:px-11">
             <h2 id="contact-title" className="mb-3 font-serif text-[28px] md:text-[34px]">
               {contact.title}
@@ -35,7 +36,7 @@ export default function Cta() {
               </BookingButton>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

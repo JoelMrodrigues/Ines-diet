@@ -2,21 +2,24 @@ import { approach } from "@/lib/content";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Figure from "@/components/ui/Figure";
+import Reveal from "@/components/ui/Reveal";
 
 /** Section « Mon approche » : portrait d'Inès + texte de présentation. */
 export default function About() {
   return (
-    <section id="mon-approche" aria-labelledby="approach-title" className="scroll-mt-6">
+    <section id="mon-approche" aria-labelledby="approach-title" className="scroll-mt-24">
       <Container className="grid items-start gap-10 py-16 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-        <Figure
-          src={approach.image.src}
-          alt={approach.image.alt}
-          caption={approach.image.caption}
-          objectPosition="object-[center_25%]"
-          sizes="(min-width: 768px) 420px, 100vw"
-          className="order-last h-[360px] rounded-[20px] sm:h-[440px] md:order-first"
-        />
-        <div>
+        <Reveal className="order-last md:order-first">
+          <Figure
+            src={approach.image.src}
+            alt={approach.image.alt}
+            caption={approach.image.caption}
+            objectPosition="object-[center_25%]"
+            sizes="(min-width: 768px) 420px, 100vw"
+            className="h-[360px] rounded-[20px] sm:h-[440px]"
+          />
+        </Reveal>
+        <Reveal delay={120}>
           <Eyebrow className="mb-[14px]">{approach.eyebrow}</Eyebrow>
           <h2 id="approach-title" className="mb-4 font-serif text-[32px] leading-[1.15] md:text-4xl">
             {approach.title}
@@ -38,7 +41,7 @@ export default function About() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

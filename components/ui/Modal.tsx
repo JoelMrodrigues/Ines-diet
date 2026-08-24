@@ -68,7 +68,7 @@ export default function Modal({ open, onClose, labelledBy, children }: ModalProp
       aria-labelledby={labelledBy}
       onClick={handleBackdropClick}
       onCancel={onClose}
-      className="w-[min(560px,calc(100vw-2rem))] rounded-3xl border border-line bg-cream p-0 text-ink shadow-card backdrop:bg-ink/50 open:animate-modal-in"
+      className="w-[min(560px,calc(100vw-2rem))] rounded-3xl border border-line bg-cream p-0 text-ink shadow-card open:animate-modal-in"
     >
       {children}
     </dialog>

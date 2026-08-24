@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+
 import { cta, nav, site } from "@/lib/content";
 import BookingButton from "@/components/booking/BookingButton";
 import Container from "@/components/ui/Container";
@@ -13,7 +14,19 @@ import Container from "@/components/ui/Container";
  */
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const close = () => setOpen(false);
+
+  /* L'en-tête se compacte dès qu'on quitte le haut de page, pour que le
+     bouton « Prendre rendez-vous » reste accessible tout du long.
+     `passive: true` : indique au navigateur qu'on ne bloquera pas le
+     défilement, ce qui lui permet de le garder fluide. */
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Touche Échap : ferme le menu mobile.
   useEffect(() => {
@@ -26,8 +39,16 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="border-b border-line">
-      <Container className="flex items-center justify-between py-5">
+    <header
+      className={`sticky top-0 z-40 border-b border-line transition-shadow ${
+        scrolled ? "bg-cream/90 shadow-[0_1px_12px_rgba(60,50,30,0.06)] backdrop-blur-sm" : "bg-cream"
+      }`}
+    >
+      <Container
+        className={`flex items-center justify-between transition-[padding] duration-300 ${
+          scrolled ? "py-3" : "py-5"
+        }`}
+      >
         <Link
           href="/"
           aria-label={`${site.name} — accueil`}

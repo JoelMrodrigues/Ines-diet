@@ -41,6 +41,12 @@ export default function RootLayout({
       lang="fr"
       className={`${instrumentSerif.variable} ${karla.variable} ${plexMono.variable}`}
     >
+      <head>
+        {/* Sans JavaScript, les blocs animés à l'apparition doivent rester visibles. */}
+        <noscript>
+          <style>{`.reveal { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
+      </head>
       <body>
         {/* Lien d'évitement : visible uniquement au clavier (accessibilité) */}
         <a
