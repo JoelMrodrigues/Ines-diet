@@ -22,5 +22,9 @@ next-env.d.ts
 # typescript
 *.tsbuildinfo
 
-# maquette source (export d'artifact, non versionnée)
+# maquettes sources (exports volumineux, non versionnés)
 ines-diet-maquette-1a.html
+Maquette Ines Diet - Cabinet doux.html
+
+# captures d'écran de travail (hors du site publié)
+/captures-maquette/

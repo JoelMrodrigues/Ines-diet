@@ -30,7 +30,7 @@ export default function Header() {
       <Container className="flex items-center justify-between py-5">
         <Link
           href="/"
-          aria-label="Inès Chaumet — accueil"
+          aria-label={`${site.name} — accueil`}
           className="font-serif text-2xl tracking-[0.2px] text-ink hover:text-ink"
         >
           {site.name}
@@ -38,7 +38,9 @@ export default function Header() {
         </Link>
 
         {/* Navigation desktop */}
-        <nav aria-label="Navigation principale" className="hidden items-center gap-7 md:flex">
+        {/* Bascule à `lg` et non `md` : à 768 px, logo + 5 liens + bouton
+            ne tiennent pas sur une ligne. */}
+        <nav aria-label="Navigation principale" className="hidden items-center gap-6 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -56,7 +58,7 @@ export default function Header() {
         {/* Bouton menu mobile (44px : zone tactile confortable) */}
         <button
           type="button"
-          className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border border-line-strong md:hidden"
+          className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border border-line-button lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -80,7 +82,7 @@ export default function Header() {
       <nav
         id="menu-mobile"
         aria-label="Navigation mobile"
-        className={`border-t border-line bg-cream md:hidden ${open ? "" : "hidden"}`}
+        className={`border-t border-line bg-cream lg:hidden ${open ? "" : "hidden"}`}
       >
         <Container className="flex flex-col gap-1 py-4">
           {nav.map((item) => (

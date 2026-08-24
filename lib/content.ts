@@ -1,92 +1,188 @@
 /**
  * Tous les textes et données du site, au même endroit.
  * Pour modifier un tarif, un témoignage ou un lien : c'est ici.
+ *
+ * ── Les photos ──────────────────────────────────────────────────────────
+ * Chaque image a trois champs :
+ *   src     : chemin du fichier dans `public/`, ou `null` si la photo manque
+ *             encore (le site affiche alors un encart d'attente discret).
+ *   alt     : description pour les lecteurs d'écran et Google.
+ *   caption : étiquette affichée dans l'encart tant que la photo manque.
+ *
+ * Pour ajouter une photo : déposer le fichier dans `public/images/`, puis
+ * remplacer `src: null` par `src: "/images/nom-du-fichier.jpg"`.
+ * Voir `public/images/A_LIRE.md` pour la liste complète.
+ * ────────────────────────────────────────────────────────────────────────
  */
 
 export const site = {
-  name: "Inès Chaumet",
-  domain: "ines-diet.fr",
-  address: "12 rue Vendôme, Lyon 6ᵉ",
-  phone: "04 xx xx xx xx",
+  name: "Inès Basrour",
+  year: 2026,
+  social: [
+    { label: "Instagram", href: "https://www.instagram.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  ],
+  legal: [
+    { label: "Politique de confidentialité", href: "/politique-de-confidentialite" },
+    { label: "Mentions légales", href: "/mentions-legales" },
+    { label: "CGV", href: "/cgv" },
+  ],
 } as const;
 
 export const nav = [
-  { label: "À propos", href: "#a-propos" },
-  { label: "Consultations", href: "#consultations" },
+  { label: "Mon approche", href: "#mon-approche" },
+  { label: "Mes services", href: "#services" },
+  { label: "Expertise", href: "#expertise" },
   { label: "Tarifs", href: "#tarifs" },
-  { label: "Avis", href: "#avis" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
-/** Liens des boutons d'action. En phase 2, ils pointeront vers les vraies pages. */
+/** Liens des boutons d'action. En phase 3, ils pointeront vers les vraies pages. */
 export const cta = {
   book: { label: "Prendre rendez-vous", href: "#contact" },
+  bookHero: { label: "Réserver ma téléconsultation", href: "#contact" },
   profile: { label: "Renseigner mon profil", href: "#contact" },
 } as const;
 
 export const hero = {
-  eyebrow: "Diététicienne — Nutritionniste · Diplômée d'État",
-  title: "Retrouver une relation simple et durable avec l'alimentation.",
-  text: "Un accompagnement personnalisé, sans régime ni interdit. Au cabinet à Lyon 6ᵉ ou en visioconsultation, partout en France.",
-  note: "Réponse sous 24 h · Consultation remboursée par certaines mutuelles",
-  badge: { value: "+400", label: "patients accompagnés" },
-  imageCaption: "portrait d'Inès — cabinet, lumière naturelle",
+  eyebrow: "Diététicienne — Nutritionniste · Téléconsultation",
+  /* Le segment `em` est affiché en italique, comme sur la maquette. */
+  title: {
+    before: "Retrouver une alimentation qui vous ",
+    em: "fait du bien",
+    after: ", durablement.",
+  },
+  text: "Accompagnement nutritionnel personnalisé pour une santé durable et un bien-être optimal, accessible à distance.",
+  note: "Réponse sous 24 h · Bilan complet 1 h — 35 €",
+  badge: { value: "100 %", label: "à distance, partout en France" },
+  image: {
+    src: "/images/hero-aliments.png",
+    alt: "Aliments frais et variés : légumes, poisson, fruits secs et céréales",
+    caption: "plateau d'aliments frais",
+  },
 } as const;
 
 export const highlights = [
-  { title: "Bilan complet 1 h", subtitle: "Première consultation" },
-  { title: "Cabinet ou visio", subtitle: "Lyon 6ᵉ · France entière" },
-  { title: "Sans régime", subtitle: "Approche bienveillante" },
-  { title: "Suivi entre séances", subtitle: "Messagerie dédiée" },
+  {
+    title: "Évaluation personnalisée",
+    text: "Une analyse approfondie de votre profil nutritionnel et de vos objectifs.",
+  },
+  {
+    title: "Conseils sur mesure",
+    text: "Des solutions adaptées à votre rythme de vie et à vos contraintes.",
+  },
+  {
+    title: "Accompagnement durable",
+    text: "Un suivi régulier pour maintenir vos habitudes et vos résultats.",
+  },
 ] as const;
 
-export const about = {
-  eyebrow: "À propos",
-  title: "Bonjour, je suis Inès.",
+export const approach = {
+  eyebrow: "Mon approche",
+  title: "Être à votre écoute, sans jugement.",
   paragraphs: [
-    "Diététicienne-nutritionniste diplômée d'État, j'accompagne depuis six ans des adultes et des adolescents qui souhaitent manger mieux sans se priver. Mon travail commence toujours par vous écouter : vos habitudes, votre rythme, vos contraintes.",
-    "Ensemble, nous construisons un plan réaliste, ajusté séance après séance. Pas de menus imposés, pas de culpabilité.",
+    "Un accompagnement diététique efficace ne repose pas sur les interdits, mais sur la mise en place d'habitudes durables, adaptées à votre quotidien, vos goûts et vos objectifs.",
+    "Parce qu'il n'existe pas une alimentation idéale, mais une alimentation adaptée à chacun, je vous propose un accompagnement bienveillant et sans culpabilité, pour avancer vers des changements réalistes.",
+    "La nutrition joue également un rôle essentiel dans la prévention de certaines pathologies et le maintien d'une bonne santé.",
   ],
-  credentials: [
-    "BTS Diététique — DE",
-    "DU Nutrition du sport",
-    "Membre AFDN",
-    "ADELI 69 xx xxxx",
+  tags: [
+    "Diététicienne-nutritionniste",
+    "Expertise nutritionnelle et diététique",
+    "Téléconsultation",
   ],
-  imageCaption: "photo — consultation",
+  image: {
+    src: "/images/portrait-ines.jpg",
+    alt: "Inès Basrour, diététicienne-nutritionniste",
+    caption: "portrait d'Inès",
+  },
+} as const;
+
+export const expertise = {
+  title: "Expertise Nutrition",
+  subtitle: "Des solutions personnalisées pour chaque étape de votre parcours.",
+  items: [
+    {
+      title: "Perte de poids",
+      text: "Un accompagnement sur mesure, durable, pour vous sentir bien et en bonne santé.",
+      tone: "cream",
+      image: {
+        src: "/images/expertise-perte-de-poids.png",
+        alt: "Tacos garnis de légumes frais",
+        caption: "tacos",
+      },
+    },
+    {
+      title: "Gain musculaire",
+      text: "Optimisez votre performance physique grâce à une nutrition adaptée à la croissance musculaire.",
+      tone: "green",
+      image: {
+        src: "/images/expertise-gain-musculaire.png",
+        alt: "Assiette d'œufs au plat et jus d'orange",
+        caption: "œufs au plat",
+      },
+    },
+    {
+      title: "Maladie cœliaque",
+      text: "Un suivi nutritionnel pour une alimentation sans gluten et un bien-être durable.",
+      tone: "yellow",
+      image: {
+        src: "/images/expertise-maladie-coeliaque.png",
+        alt: "Bagels aux graines",
+        caption: "bagels",
+      },
+    },
+    {
+      title: "Nutrition sportive",
+      text: "Optimisez vos performances avec des repas adaptés à vos objectifs sportifs.",
+      tone: "pink",
+      image: {
+        src: "/images/expertise-nutrition-sportive.png",
+        alt: "Sportive suspendue à des anneaux de gymnastique",
+        caption: "anneaux de gym",
+      },
+    },
+  ],
 } as const;
 
 export const services = {
-  title: "Mes accompagnements",
-  subtitle: "Chaque parcours démarre par un bilan d'une heure.",
-  items: [
-    { title: "Perte de poids", text: "Rééquilibrage progressif, sans effet yo-yo." },
-    { title: "Troubles digestifs", text: "SII, ballonnements, protocole FODMAP." },
-    { title: "Grossesse & post-partum", text: "Besoins spécifiques, allaitement." },
-    { title: "Nutrition du sport", text: "Performance, récupération, compétition." },
-  ],
-} as const;
-
-export const pricing = {
-  title: "Tarifs",
+  title: "Mes services",
+  browse: { label: "Parcourir les services", href: "#services" },
   items: [
     {
-      name: "Bilan initial · 1 h",
-      price: "60 €",
-      text: "Anamnèse complète, objectifs, premier plan alimentaire.",
-      featured: false,
+      title: "Consultation Initiale",
+      text: "Bilan complet : habitudes, antécédents, objectifs. On pose les bases ensemble.",
+      meta: "1 h · visio",
+      price: "35 €",
+      action: { label: "Réserver", href: "#contact" },
+      image: {
+        src: "/images/service-consultation-initiale.png",
+        alt: "Main prenant des notes sur un bloc",
+        caption: "prise de notes",
+      },
     },
     {
-      name: "Suivi · 30 min",
+      title: "Support Illimité",
+      text: "Forfait de séances et messagerie : je reste disponible entre les rendez-vous.",
+      meta: "Forfait complet",
+      price: "125 €",
+      action: { label: "Voir l'ensemble des séances", href: "#contact" },
+      image: {
+        src: "/images/service-support-illimite.png",
+        alt: "Personne consultant une application sur smartphone",
+        caption: "smartphone",
+      },
+    },
+    {
+      title: "Consultation de Suivi",
+      text: "Points d'étape réguliers : on ajuste le plan selon vos résultats et vos envies.",
+      meta: "45 min · visio",
       price: "40 €",
-      text: "Ajustements, points d'étape, réponses à vos questions.",
-      featured: true,
-    },
-    {
-      name: "Forfait 3 mois",
-      price: "180 €",
-      text: "Bilan + 4 suivis + messagerie illimitée.",
-      featured: false,
+      action: { label: "Réserver", href: "#contact" },
+      image: {
+        src: "/images/service-consultation-suivi.png",
+        alt: "Calendrier mensuel posé sur un plan de travail",
+        caption: "calendrier",
+      },
     },
   ],
 } as const;
@@ -97,12 +193,15 @@ export const testimonials = [
     author: "Marion, 34 ans",
   },
   {
-    quote: "« Trois mois pour régler des soucis digestifs que je traînais depuis dix ans. »",
+    quote: "« Tout se fait en visio, et le suivi est plus régulier qu'en cabinet. »",
     author: "Thomas, 41 ans",
   },
 ] as const;
 
 export const contact = {
-  title: "On en parle ?",
-  text: "Créez votre profil en 3 minutes : je prépare votre bilan avant même la première séance.",
+  title: "Prête à démarrer votre suivi ?",
+  text: "Réservez votre première téléconsultation ou posez-moi vos questions — je vous réponds rapidement.",
+  /* Photo de fond décorative : `alt` volontairement vide, l'image n'apporte
+     aucune information. Sans elle, le bloc s'affiche en vert uni. */
+  image: { src: "/images/cta-fond.png", alt: "" },
 } as const;

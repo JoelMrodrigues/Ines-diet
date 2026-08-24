@@ -29,14 +29,23 @@ pour changer un tarif, un témoignage ou un numéro de téléphone.
 
 ## Images
 
-Les zones hachurées (`ImagePlaceholder`) sont des emplacements temporaires. Pour poser une
-vraie photo : déposer le fichier dans `public/` et remplacer le composant par `next/image`.
+Toutes les photos sont dans `public/images/` et référencées depuis `lib/content.ts`.
+Voir `public/images/A_LIRE.md` pour la correspondance photo ↔ emplacement.
+
+Le composant `components/ui/Figure.tsx` affiche la photo, ou un encart d'attente
+discret si son `src` vaut `null` : le site ne casse jamais faute d'image.
 
 ## Feuille de route
 
-- [x] Phase 1 — vitrine conforme à la maquette
-- [ ] Phase 2 — modales, animations, vraies photos
+- [x] Phase 1 — vitrine conforme à la maquette, avec les vraies photos
+- [ ] Phase 2 — modales, animations
 - [ ] Phase 3 — espace patient : demande de consultation, profil, suivi
+
+## Avant la mise en ligne
+
+- Retirer `robots: { index: false }` de `app/layout.tsx`.
+- Compléter les pages légales (mentions, confidentialité, CGV).
+- Vérifier les droits d'utilisation des photos (voir `public/images/A_LIRE.md`).
 
 ## Règles du projet
 

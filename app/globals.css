@@ -10,10 +10,21 @@
   --color-sand: #f7f4ed;       /* bandeau arguments */
   --color-sand-deep: #f2efe7;  /* section tarifs */
   --color-sage-soft: #e6ebe2;  /* pastilles icônes */
+  --color-mint: #eef3ec;       /* fond section Expertise */
+
+  /* Teintes des 4 cartes Expertise */
+  --color-card-cream: #fdfbf7;
+  --color-card-green: #dfeadb;
+  --color-card-yellow: #fbf0d8;
+  --color-card-pink: #f8ddd7;
 
   /* Bordures */
   --color-line: #eae4d9;
-  --color-line-strong: #cfc6b6;
+  --color-line-strong: #cfc6b6;  /* filets décoratifs (étiquettes, séparateurs) */
+  --color-line-button: #8a8477;  /* contours de boutons : 3,6:1, lisible (WCAG 1.4.11) */
+
+  /* Vert du survol des liens : assez foncé pour rester lisible (5:1) */
+  --color-sage-link: #5d7455;
 
   /* Marque */
   --color-forest: #3f5c3a;     /* vert principal */
@@ -48,7 +59,7 @@
   }
 
   a:hover {
-    @apply text-sage;
+    @apply text-sage-link;
   }
 
   /* Contour visible au clavier (accessibilité) : bicolore, donc lisible

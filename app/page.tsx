@@ -1,9 +1,10 @@
 import About from "@/components/About";
-import ContactFooter from "@/components/ContactFooter";
+import Cta from "@/components/Cta";
+import Expertise from "@/components/Expertise";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Highlights from "@/components/Highlights";
-import Pricing from "@/components/Pricing";
 import Services from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
 
@@ -15,11 +16,12 @@ export default function HomePage() {
         <Hero />
         <Highlights />
         <About />
+        <Expertise />
         <Services />
-        <Pricing />
         <Testimonials />
-        <ContactFooter />
+        <Cta />
       </main>
+      <Footer />
     </>
   );
 }

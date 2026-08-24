@@ -27,9 +27,10 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Inès Chaumet — Diététicienne-Nutritionniste · Lyon",
+  title: "Inès Basrour — Diététicienne-Nutritionniste · Téléconsultation",
   description:
-    "Diététicienne-nutritionniste diplômée d'État à Lyon 6ᵉ et en visioconsultation. Un accompagnement personnalisé, sans régime ni interdit.",
+    "Diététicienne-nutritionniste diplômée d'État. Accompagnement nutritionnel personnalisé en téléconsultation, partout en France, sans régime ni interdit.",
+     robots: { index: false, follow: false }, // à retirer à la mise en ligne finale
 };
 
 export default function RootLayout({
