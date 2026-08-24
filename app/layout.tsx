@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Instrument_Serif, Karla } from "next/font/google";
 import { isIndexable, siteUrl } from "@/lib/site-config";
 import "./globals.css";
@@ -64,6 +64,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
   /* Un seul réglage pilote l'indexation : voir `lib/site-config.ts`. */
   robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
+};
+
+/* La balise `viewport` : elle dit au téléphone d'afficher la page à la
+   largeur réelle de l'écran, au lieu de simuler un écran d'ordinateur puis
+   de tout réduire (texte minuscule, zoom obligatoire).
+   `maximumScale` n'est volontairement pas fixé : bloquer le zoom est un
+   défaut d'accessibilité (WCAG 1.4.4) pour les personnes malvoyantes. */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  /* Couleur de la barre du navigateur sur mobile, accordée au fond du site. */
+  themeColor: "#fdfbf7",
 };
 
 export default function RootLayout({

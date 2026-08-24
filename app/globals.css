@@ -49,13 +49,36 @@
   --shadow-card: 0 8px 24px rgba(60, 50, 30, 0.08);
 }
 
+/* Hauteur de l'en-tête une fois compacté (44 px de contenu + 2×12 px de
+   marge). Déclarée hors de `@theme` : c'est une mesure de mise en page, pas
+   un « token » de charte, et on la lit directement en CSS ci-dessous. */
+:root {
+  --header-h: 4.25rem;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+
+    /* iOS agrandit tout seul certains textes quand on bascule en paysage.
+       Ce réglage lui demande de n'en rien faire : la page garde la taille
+       qu'on a choisie, dans les deux sens. */
+    -webkit-text-size-adjust: 100%;
+
+    /* Filet de sécurité : si un élément dépasse (badge en absolu, image
+       trop large…), il est rogné plutôt que de créer une barre de
+       défilement horizontale — le pire défaut visible sur mobile.
+       `clip` et non `hidden` : `hidden` transformerait la page en zone de
+       défilement et casserait l'en-tête collant (`sticky`). */
+    overflow-x: clip;
   }
 
   body {
     @apply bg-cream font-sans text-ink antialiased;
+
+    /* Les mots insécables trop longs (adresse e-mail, URL) se coupent en
+       bout de ligne au lieu de déborder de leur colonne sur petit écran. */
+    overflow-wrap: break-word;
   }
 
   a {
@@ -66,12 +89,10 @@
     @apply text-sage-link;
   }
 
-  /* Contour visible au clavier (accessibilité) : bicolore, donc lisible
-     aussi bien sur fond clair que sur le bloc vert. */
+  /* Coins arrondis de l'anneau de focus. Reste dans `base` (et non dans la
+     règle non-couchée ci-dessous) pour qu'un bouton `rounded-full` garde sa
+     forme de pilule au focus, au lieu de redevenir rectangulaire. */
   :focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 0;
-    box-shadow: 0 0 0 4px var(--color-forest);
     border-radius: 4px;
   }
 
@@ -93,6 +114,22 @@
 }
 
 /* ------------------------------------------------------------------
+   Contour visible au clavier (accessibilité) : bicolore, donc lisible
+   aussi bien sur fond clair que sur le bloc vert.
+
+   Volontairement écrit hors de tout `@layer` : une règle sans couche
+   l'emporte sur toutes les couches, y compris les utilitaires Tailwind.
+   Sans cela, une ombre `hover:shadow-…` posée sur un bouton effacerait
+   l'anneau vert dès que la souris passe sur l'élément déjà focalisé au
+   clavier — et le focus deviendrait invisible.
+------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--color-forest);
+}
+
+/* ------------------------------------------------------------------
    Modale
 ------------------------------------------------------------------- */
 
@@ -101,6 +138,22 @@
    gauche : on rétablit le centrage. */
 dialog {
   margin: auto;
+
+  /* Une <dialog> native plafonne à `calc(100% - 6px - 2em)`, calculé sur la
+     hauteur *théorique* de l'écran. Sur mobile, les barres du navigateur
+     mangent cette hauteur : la modale dépassait donc en bas, bouton
+     d'envoi compris. `dvh` mesure la hauteur *réellement* visible, barres
+     déduites, et se réajuste quand elles se replient. */
+  max-height: calc(100dvh - 1.5rem);
+  max-width: calc(100vw - 1.5rem);
+
+  /* Deux barres de défilement apparaissaient l'une contre l'autre : le
+     navigateur donne `overflow: auto` à toute <dialog>, et le contenu à
+     l'intérieur défile déjà de son côté. Comme la bordure d'1 px de la
+     modale s'ajoute à la hauteur de ce contenu, la <dialog> se croyait
+     débordée de 2 px et affichait sa propre barre, inutile. On la lui
+     retire : c'est le bloc intérieur qui défile, et lui seul. */
+  overflow: hidden;
 }
 
 /* Le voile grisé derrière la modale.
@@ -139,6 +192,102 @@ dialog::backdrop {
   /* Zone hachurée qui remplace les photos en attendant les vraies images */
   .placeholder-stripes {
     background: repeating-linear-gradient(45deg, #e9e3d6 0 9px, #f3eee4 9px 18px);
+  }
+
+  /* ----------------------------------------------------------------
+     Réaction des boutons au survol et au clic.
+
+     Trois signaux qui se cumulent, chacun discret :
+       1. la couleur change (gérée dans `ui/Button`) ;
+       2. le bouton se soulève d'1 px au survol ;
+       3. il s'enfonce et rétrécit très légèrement au clic — c'est ce
+          retour d'appui qui manquait le plus : sans lui, rien ne dit
+          que le clic a bien été pris en compte.
+     `:not(:disabled)` : un bouton désactivé ne doit répondre à rien.
+  ---------------------------------------------------------------- */
+  .btn-motion {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  .btn-motion:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn-motion:active:not(:disabled) {
+    /* Plus rapide que le survol : un appui doit répondre au quart de tour. */
+    transform: translateY(0) scale(0.97);
+    transition-duration: 80ms;
+  }
+
+  /* Lien de navigation : filet vert qui se déroule de gauche à droite.
+     Le trait est décoratif — la couleur du texte change aussi, pour ne
+     pas reposer sur le seul soulignement (WCAG 1.4.1). */
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1.5px;
+    border-radius: 2px;
+    background-color: var(--color-sage);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Le réglage système « animations réduites » supprime déjà les durées ;
+     ici on supprime aussi le déplacement, sans quoi il surviendrait d'un
+     coup au lieu de glisser. */
+  @media (prefers-reduced-motion: reduce) {
+    .btn-motion:hover,
+    .btn-motion:active {
+      transform: none;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Cible d'un lien d'ancre (« Mon approche », « FAQ », « Contact »…).
+
+     Le navigateur amène le haut de la section à `scroll-margin-top` du
+     haut de l'écran. On y met exactement la hauteur de l'en-tête : la
+     section démarre pile sous lui. Avec une valeur plus grande — c'était
+     le cas avant, 96 px — il restait une bande de la section précédente
+     visible en haut, comme si on avait cliqué à côté.
+  ---------------------------------------------------------------- */
+  .scroll-anchor {
+    scroll-margin-top: var(--header-h);
+  }
+
+  /* ----------------------------------------------------------------
+     Bloc « Contact », en bas de page.
+
+     Il occupe la hauteur d'écran restante sous l'en-tête : quand on clique
+     sur « Contact », le bloc remplit la vue et le pied de page reste juste
+     en dessous, au lieu d'en occuper la moitié.
+       · plancher 30rem : sur un écran très court (téléphone en paysage),
+         le bloc garde une hauteur correcte plutôt que de s'écraser ;
+       · plafond 44rem : sur un très grand écran, on évite un mur de photo
+         verte autour d'une petite carte ;
+       · `svh` (et non `vh`) : hauteur réellement visible sur mobile, barres
+         du navigateur comprises — elle ne saute pas quand elles se replient.
+  ---------------------------------------------------------------- */
+  .contact-band {
+    min-height: clamp(30rem, calc(100svh - var(--header-h)), 44rem);
   }
 
   /* Apparition au défilement — piloté par le composant `ui/Reveal`.

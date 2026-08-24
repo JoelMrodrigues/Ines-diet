@@ -52,21 +52,23 @@ export default function Header() {
         <Link
           href="/"
           aria-label={`${site.name} — accueil`}
-          className="font-serif text-2xl tracking-[0.2px] text-ink hover:text-ink"
+          /* `min-w-0` + `truncate` : sur un écran de 320 px, un nom long ne
+             pousse plus le bouton « Menu » hors de l'écran. */
+          className="min-w-0 truncate font-serif text-xl tracking-[0.2px] text-ink hover:text-ink sm:text-2xl"
         >
           {site.name}
           <span className="text-sage">.</span>
         </Link>
 
         {/* Navigation desktop */}
-        {/* Bascule à `lg` et non `md` : à 768 px, logo + 5 liens + bouton
+        {/* Bascule à `lg` et non `md` : à 768 px, logo + liens + bouton
             ne tiennent pas sur une ligne. */}
         <nav aria-label="Navigation principale" className="hidden items-center gap-6 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-ink-soft hover:text-forest"
+              className="nav-link text-sm text-ink-soft transition-colors hover:text-forest"
             >
               {item.label}
             </Link>
@@ -77,7 +79,7 @@ export default function Header() {
         {/* Bouton menu mobile (44px : zone tactile confortable) */}
         <button
           type="button"
-          className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border border-line-button lg:hidden"
+          className="btn-motion flex h-11 w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border border-line-button hover:border-forest hover:bg-sage-soft active:bg-[#dae2d5] lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -101,14 +103,21 @@ export default function Header() {
       <nav
         id="menu-mobile"
         aria-label="Navigation mobile"
-        className={`border-t border-line bg-cream lg:hidden ${open ? "" : "hidden"}`}
+        /* `max-h` + `overflow-y-auto` : téléphone tenu à l'horizontale, ou
+           écran très court, le menu déplié dépassait sous l'écran sans qu'on
+           puisse l'atteindre. Il défile désormais tout seul.
+           `dvh` = hauteur réellement visible, barres du navigateur déduites ;
+           on retire 4,5rem, la hauteur de l'en-tête au-dessus. */
+        className={`max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-cream lg:hidden ${
+          open ? "" : "hidden"
+        }`}
       >
         <Container className="flex flex-col gap-1 py-4">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-2 py-3 text-base text-ink-soft hover:bg-sand hover:text-forest"
+              className="rounded-lg px-2 py-3 text-base text-ink-soft transition-colors hover:bg-sage-soft hover:text-forest active:bg-[#dae2d5]"
               onClick={close}
             >
               {item.label}

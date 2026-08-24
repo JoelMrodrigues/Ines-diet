@@ -18,7 +18,7 @@ export default function HomePage() {
       <Header />
       {/* `tabIndex={-1}` : sans lui, Safari ignore le lien d'évitement et le
           focus ne se déplace pas sur le contenu. */}
-      <main id="contenu" tabIndex={-1} className="scroll-mt-24 outline-none">
+      <main id="contenu" tabIndex={-1} className="scroll-anchor outline-none">
         <Hero />
         <Highlights />
         <About />

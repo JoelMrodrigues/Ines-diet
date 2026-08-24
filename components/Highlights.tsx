@@ -6,9 +6,12 @@ export default function Highlights() {
   return (
     <section aria-label="Points clés">
       <div className="mx-auto max-w-[1080px]">
-        <ul className="grid gap-px border-y border-line bg-line md:grid-cols-3">
+        {/* Trois colonnes dès 640 px : à cette largeur les trois arguments
+            tiennent côte à côte, et l'empilement mobile ne dure donc que le
+            temps nécessaire. */}
+        <ul className="grid gap-px border-y border-line bg-line sm:grid-cols-3">
           {highlights.map((item, i) => (
-            <li key={item.title} className="bg-sand px-6 py-6">
+            <li key={item.title} className="bg-sand px-5 py-5 sm:px-6 sm:py-6">
               <Reveal delay={i * 90}>
                 <p className="text-[14px] font-bold">{item.title}</p>
                 <p className="mt-1 text-[13px] leading-[1.6] text-ink-muted">{item.text}</p>

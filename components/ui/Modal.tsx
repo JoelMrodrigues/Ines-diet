@@ -67,7 +67,10 @@ export default function Modal({ open, onClose, labelledBy, children }: ModalProp
       ref={dialogRef}
       aria-labelledby={labelledBy}
       onClick={handleBackdropClick}
-      className="w-[min(560px,calc(100vw-2rem))] rounded-3xl border border-line bg-cream p-0 text-ink shadow-card open:animate-modal-in"
+      /* `100vw-1.5rem` : sur un écran de 320 px, 2 rem de marge ne laissaient
+         que 288 px pour le formulaire. La hauteur maximale, elle, est fixée
+         en `dvh` dans `globals.css` (voir la règle `dialog`). */
+      className="w-[min(560px,calc(100vw-1.5rem))] rounded-2xl border border-line bg-cream p-0 text-ink shadow-card open:animate-modal-in sm:rounded-3xl"
     >
       {children}
     </dialog>

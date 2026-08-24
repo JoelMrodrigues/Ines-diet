@@ -48,10 +48,20 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
 
       <Modal open={variant !== null} onClose={close} labelledBy="booking-title">
         {intro && (
-          <div className="max-h-[85vh] overflow-y-auto p-6 sm:p-8">
-            <div className="mb-6 flex items-start justify-between gap-4">
-              <div>
-                <h2 id="booking-title" className="font-serif text-[26px] leading-tight">
+          /* `85vh` mesurait la hauteur d'écran *sans* les barres du navigateur
+             mobile : le formulaire dépassait donc en bas. `dvh` mesure la
+             hauteur réellement visible ; `overscroll-contain` empêche le
+             défilement de « déborder » sur la page derrière. La marge de
+             1,5 rem correspond à celle posée sur la balise dialog, et les
+             2 px retranchés à la bordure de la modale : sans eux, ce bloc
+             serait plus haut que son cadre et le bas se retrouverait rogné. */
+          <div className="max-h-[calc(100dvh-1.5rem-2px)] overflow-y-auto overscroll-contain p-5 sm:p-8">
+            <div className="mb-6 flex items-start justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
+                <h2
+                  id="booking-title"
+                  className="font-serif text-[clamp(1.375rem,5vw,1.625rem)] leading-tight"
+                >
                   {intro.title}
                 </h2>
                 <p className="mt-2 text-[15px] leading-[1.6] text-ink-soft">{intro.text}</p>
@@ -61,7 +71,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                 onClick={close}
                 aria-label={booking.closeLabel}
                 /* `p-3` : zone tactile de 44 px, confortable au doigt. */
-                className="-mr-2 -mt-2 shrink-0 rounded-full p-3 text-ink-muted transition-colors hover:bg-sand hover:text-ink"
+                className="btn-motion -mr-2 -mt-2 shrink-0 cursor-pointer rounded-full p-3 text-ink-muted hover:bg-sage-soft hover:text-forest active:bg-[#dae2d5]"
               >
                 <svg
                   width="18"

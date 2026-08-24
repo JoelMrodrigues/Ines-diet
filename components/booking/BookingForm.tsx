@@ -5,6 +5,7 @@ import { submitBooking } from "@/app/actions/booking";
 import { BOOKING_INITIAL_STATE, LIMITS } from "@/lib/booking";
 import { booking } from "@/lib/content";
 import Field from "@/components/booking/Field";
+import AvailabilityPicker from "@/components/booking/AvailabilityPicker";
 
 const { fields } = booking;
 
@@ -40,7 +41,7 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
         <button
           type="button"
           onClick={onSuccess}
-          className="rounded-full bg-forest px-7 py-3 text-[15px] font-bold text-white transition-colors hover:bg-[#345030]"
+          className="btn-motion cursor-pointer rounded-full bg-forest px-7 py-3 text-[15px] font-bold text-white hover:bg-[#345030] hover:shadow-[0_8px_18px_-8px_rgba(63,92,58,0.75)] active:bg-[#2c4228]"
         >
           {booking.success.close}
         </button>
@@ -126,23 +127,9 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
         )}
       </Field>
 
-      <Field
-        id="availability"
-        label={fields.availability.label}
-        optional
-        error={errors.availability}
-      >
-        {(props) => (
-          <input
-            {...props}
-            name="availability"
-            type="text"
-            maxLength={LIMITS.availability}
-            defaultValue={values.availability}
-            placeholder={fields.availability.placeholder}
-          />
-        )}
-      </Field>
+      {/* Le créneau n'est plus saisi à la main : calendrier + horaires, qui
+          alimentent un champ caché `availability`. */}
+      <AvailabilityPicker defaultValue={values.availability} error={errors.availability} />
 
       <Field
         id="message"
@@ -205,7 +192,7 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-forest py-4 text-[15px] font-bold text-white transition-colors hover:bg-[#345030] disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-motion w-full cursor-pointer rounded-full bg-forest py-4 text-[15px] font-bold text-white hover:bg-[#345030] hover:shadow-[0_8px_18px_-8px_rgba(63,92,58,0.75)] active:bg-[#2c4228] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
       >
         {pending ? booking.submit.pending : booking.submit.idle}
       </button>

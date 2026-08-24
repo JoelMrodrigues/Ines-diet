@@ -12,11 +12,14 @@ import Reveal from "@/components/ui/Reveal";
  */
 export default function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24">
-      <div className="mx-auto max-w-[1080px] bg-sand">
-        <Container className="py-14">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-anchor">
+      <div className="mx-auto max-w-[1080px] border-y border-line bg-sand">
+        <Container className="py-16 sm:py-20">
           <Reveal>
-            <h2 id="faq-title" className="mb-2 text-center font-serif text-[30px] md:text-4xl">
+            <h2
+              id="faq-title"
+              className="mb-2 text-center font-serif text-[clamp(1.75rem,5vw,2.25rem)]"
+            >
               {faq.title}
             </h2>
             <p className="mx-auto mb-8 max-w-[52ch] text-center text-[15.5px] text-ink-soft">
@@ -27,10 +30,16 @@ export default function Faq() {
           <div className="mx-auto max-w-[760px] space-y-3">
             {faq.items.map((item, i) => (
               <Reveal key={item.question} delay={i * 60}>
-                <details className="group rounded-2xl border border-line bg-cream px-5 py-4 transition-colors open:border-line-button">
+                {/* Survol : le contour verdit et la carte prend une ombre —
+                    sans quoi rien n'indiquait que la ligne est cliquable. */}
+                <details className="group rounded-2xl border border-line bg-cream px-4 py-4 transition-[border-color,box-shadow] duration-200 open:border-line-button hover:border-forest/40 hover:shadow-[0_6px_16px_-10px_rgba(63,92,58,0.7)] sm:px-5">
                   {/* Trois règles pour masquer le triangle par défaut : Safari
                       ancien n'obéit qu'à la dernière. */}
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold marker:content-none [&::-webkit-details-marker]:hidden">
+                  {/* `items-start` plutôt que `items-center` : quand la question
+                      passe sur deux ou trois lignes sur mobile, le chevron
+                      reste aligné sur la première ligne au lieu de flotter au
+                      milieu du bloc. */}
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-3 text-[15.5px] font-semibold transition-colors marker:content-none group-hover:text-forest sm:gap-4 sm:text-[16px] [&::-webkit-details-marker]:hidden">
                     {item.question}
                     {/* Chevron qui pivote à l'ouverture */}
                     <svg
@@ -43,7 +52,7 @@ export default function Faq() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
-                      className="shrink-0 text-forest transition-transform duration-200 group-open:rotate-180"
+                      className="mt-[5px] shrink-0 text-forest transition-transform duration-200 group-open:rotate-180"
                     >
                       <path d="M4 6l4 4 4-4" />
                     </svg>

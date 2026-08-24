@@ -20,8 +20,13 @@ type FieldProps = {
 /* Le texte indicatif reste opaque : les placeholders portent ici de
    l'information utile (format du téléphone, exemple de disponibilités) et
    doivent donc respecter le contraste minimum de 4,5:1. */
+/* `text-[16px]` sur mobile, et pas 15 : dès qu'un champ affiche un texte de
+   moins de 16 px, iOS zoome tout seul sur le formulaire au moment où on
+   clique dedans — la page part de travers et le visiteur doit dézoomer à la
+   main. Un pixel de plus suffit à supprimer ce comportement. On revient à
+   15 px sur grand écran, où le problème n'existe pas. */
 const inputStyles =
-  "w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted transition-colors focus:border-forest";
+  "w-full rounded-xl border bg-white px-4 py-3 text-[16px] sm:text-[15px] text-ink placeholder:text-ink-muted transition-colors focus:border-forest";
 
 /**
  * Enveloppe un champ de formulaire : étiquette, aide, message d'erreur.

@@ -35,11 +35,13 @@ export const site = {
   ],
 } as const;
 
+/* Pas d'entrée « Tarifs » : les prix sont sur les cartes de « Mes services ».
+   Deux liens vers la même section, c'est un doublon qui fait douter le
+   visiteur (« ai-je déjà cliqué ? ») plus qu'il ne l'aide. */
 export const nav = [
   { label: "Mon approche", href: "#mon-approche" },
   { label: "Mes services", href: "#services" },
   { label: "Expertise", href: "#expertise" },
-  { label: "Tarifs", href: "#tarifs" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -290,9 +292,19 @@ export const booking = {
     email: { label: "Adresse e-mail", placeholder: "marie.dupont@exemple.fr" },
     phone: { label: "Téléphone", placeholder: "06 12 34 56 78", optional: true },
     availability: {
-      label: "Vos disponibilités",
-      placeholder: "En semaine après 18 h, ou le samedi matin",
+      label: "Créneau souhaité",
       optional: true,
+      hint: "Choisissez un jour, puis une heure. Le rendez-vous n'est confirmé qu'après ma réponse.",
+      previousMonth: "Mois précédent",
+      nextMonth: "Mois suivant",
+      /* Consigne affichée tant qu'aucun jour n'est choisi. */
+      pickDay: "Sélectionnez d'abord un jour dans le calendrier.",
+      closed: "Aucune consultation ce jour-là. Choisissez un autre jour.",
+      slotsFor: "Horaires disponibles",
+      selected: "Créneau retenu",
+      /* Rappel sous le calendrier, pour ne pas laisser croire à une
+         réservation ferme : Inès valide chaque demande à la main. */
+      note: "Ce créneau est une préférence : je vous confirme le rendez-vous par e-mail.",
     },
     message: {
       label: "Message",

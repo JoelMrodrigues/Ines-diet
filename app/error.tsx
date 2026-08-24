@@ -11,12 +11,16 @@ import { booking } from "@/lib/content";
  */
 export default function Error({ reset }: { error: Error; reset: () => void }) {
   return (
-    <main id="contenu" className="flex min-h-[70vh] items-center">
+    /* `svh` : hauteur d'écran barres du navigateur comprises, pour que le
+       bloc reste centré sans jamais dépasser sur mobile. */
+    <main id="contenu" className="flex min-h-[70svh] items-center py-16">
       <Container className="text-center">
         <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.14em] text-forest">
           Une erreur est survenue
         </p>
-        <h1 className="mb-4 font-serif text-[34px] md:text-[44px]">Quelque chose a coincé.</h1>
+        <h1 className="mb-4 font-serif text-[clamp(1.875rem,6vw,2.75rem)]">
+          Quelque chose a coincé.
+        </h1>
         <p className="mx-auto mb-8 max-w-[48ch] text-base leading-[1.7] text-ink-soft">
           Désolé pour la gêne. Vous pouvez réessayer ; si le problème persiste, {booking.fallback}
         </p>

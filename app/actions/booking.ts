@@ -1,7 +1,12 @@
 "use server";
 
 import { headers } from "next/headers";
-import { type BookingState, type BookingValues, validateBooking } from "@/lib/booking";
+import {
+  type BookingState,
+  type BookingValues,
+  formatAvailability,
+  validateBooking,
+} from "@/lib/booking";
 
 /* ------------------------------------------------------------------
    Limitation de débit (« rate limiting »)
@@ -145,7 +150,9 @@ export async function submitBooking(
       name: values.name?.trim(),
       email: values.email?.trim(),
       phone: values.phone?.trim() || "(non renseigné)",
-      availability: values.availability?.trim() || "(non renseigné)",
+      /* Le créneau arrive sous forme technique (`2026-09-14T14:00`) : on le
+         réécrit en clair, c'est cette version qui partira dans l'e-mail. */
+      creneau: formatAvailability(values.availability ?? "") || "(non renseigné)",
       message: values.message?.trim() || "(aucun)",
     });
   }
