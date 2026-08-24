@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Charte graphique — reprise à l'identique de la maquette.
+   Ces « tokens » deviennent des classes Tailwind : bg-cream, text-forest…
+------------------------------------------------------------------- */
+@theme {
+  /* Fonds */
+  --color-cream: #fdfbf7;      /* fond de page */
+  --color-sand: #f7f4ed;       /* bandeau arguments */
+  --color-sand-deep: #f2efe7;  /* section tarifs */
+  --color-sage-soft: #e6ebe2;  /* pastilles icônes */
+
+  /* Bordures */
+  --color-line: #eae4d9;
+  --color-line-strong: #cfc6b6;
+
+  /* Marque */
+  --color-forest: #3f5c3a;     /* vert principal */
+  --color-sage: #7d9773;       /* vert secondaire */
+
+  /* Textes */
+  --color-ink: #232520;
+  --color-ink-soft: #5c5f57;
+  /* Maquette : #8a8c83 (contraste 3,4:1, insuffisant). Assombri pour WCAG AA (5:1). */
+  --color-ink-muted: #6c6f66;
+
+  /* Typographies (variables injectées par next/font dans layout.tsx) */
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-karla), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* Ombre de la carte flottante « +400 patients » */
+  --shadow-card: 0 8px 24px rgba(60, 50, 30, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  a {
+    @apply text-forest transition-colors;
+  }
+
+  a:hover {
+    @apply text-sage;
+  }
+
+  /* Contour visible au clavier (accessibilité) : bicolore, donc lisible
+     aussi bien sur fond clair que sur le bloc vert. */
+  :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px var(--color-forest);
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Zone hachurée qui remplace les photos en attendant les vraies images */
+  .placeholder-stripes {
+    background: repeating-linear-gradient(45deg, #e9e3d6 0 9px, #f3eee4 9px 18px);
+  }
+}

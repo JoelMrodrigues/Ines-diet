@@ -1,0 +1,103 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { cta, nav, site } from "@/lib/content";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+
+/**
+ * En-tête : logo, navigation, bouton « Prendre rendez-vous ».
+ * Sur mobile la navigation se replie derrière un bouton « Menu »
+ * (la maquette ne montre que la version desktop).
+ */
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  // Touche Échap : ferme le menu mobile.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="border-b border-line">
+      <Container className="flex items-center justify-between py-5">
+        <Link
+          href="/"
+          aria-label="Inès Chaumet — accueil"
+          className="font-serif text-2xl tracking-[0.2px] text-ink hover:text-ink"
+        >
+          {site.name}
+          <span className="text-sage">.</span>
+        </Link>
+
+        {/* Navigation desktop */}
+        <nav aria-label="Navigation principale" className="hidden items-center gap-7 md:flex">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm text-ink-soft hover:text-forest"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Button href={cta.book.href} size="sm">
+            {cta.book.label}
+          </Button>
+        </nav>
+
+        {/* Bouton menu mobile (44px : zone tactile confortable) */}
+        <button
+          type="button"
+          className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border border-line-strong md:hidden"
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span
+            className={`h-[1.5px] w-4 bg-ink transition-transform ${
+              open ? "translate-y-[6.5px] rotate-45" : ""
+            }`}
+          />
+          <span className={`h-[1.5px] w-4 bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
+          <span
+            className={`h-[1.5px] w-4 bg-ink transition-transform ${
+              open ? "-translate-y-[6.5px] -rotate-45" : ""
+            }`}
+          />
+        </button>
+      </Container>
+
+      {/* Menu mobile : toujours présent dans le DOM (pour aria-controls), masqué si fermé */}
+      <nav
+        id="menu-mobile"
+        aria-label="Navigation mobile"
+        className={`border-t border-line bg-cream md:hidden ${open ? "" : "hidden"}`}
+      >
+        <Container className="flex flex-col gap-1 py-4">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-lg px-2 py-3 text-base text-ink-soft hover:bg-sand hover:text-forest"
+              onClick={close}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Button href={cta.book.href} size="sm" className="mt-3 self-start" onClick={close}>
+            {cta.book.label}
+          </Button>
+        </Container>
+      </nav>
+    </header>
+  );
+}
