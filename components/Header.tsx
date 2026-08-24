@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cta, nav, site } from "@/lib/content";
-import Button from "@/components/ui/Button";
+import BookingButton from "@/components/booking/BookingButton";
 import Container from "@/components/ui/Container";
 
 /**
@@ -50,9 +50,7 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Button href={cta.book.href} size="sm">
-            {cta.book.label}
-          </Button>
+          <BookingButton size="sm">{cta.book.label}</BookingButton>
         </nav>
 
         {/* Bouton menu mobile (44px : zone tactile confortable) */}
@@ -95,9 +93,10 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Button href={cta.book.href} size="sm" className="mt-3 self-start" onClick={close}>
+          {/* Sur mobile, ouvrir la modale referme d'abord le menu déplié. */}
+          <BookingButton size="sm" className="mt-3 self-start" onOpen={close}>
             {cta.book.label}
-          </Button>
+          </BookingButton>
         </Container>
       </nav>
     </header>

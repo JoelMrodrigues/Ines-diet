@@ -1,3 +1,4 @@
+import BookingProvider from "@/components/booking/BookingProvider";
 import About from "@/components/About";
 import Cta from "@/components/Cta";
 import Expertise from "@/components/Expertise";
@@ -10,7 +11,7 @@ import Testimonials from "@/components/Testimonials";
 
 export default function HomePage() {
   return (
-    <>
+    <BookingProvider>
       <Header />
       <main id="contenu">
         <Hero />
@@ -22,6 +23,6 @@ export default function HomePage() {
         <Cta />
       </main>
       <Footer />
-    </>
+    </BookingProvider>
   );
 }

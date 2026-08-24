@@ -1,0 +1,64 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { booking } from "@/lib/content";
+
+type FieldProps = {
+  id: string;
+  label: string;
+  optional?: boolean;
+  hint?: string;
+  error?: string;
+  children: (props: {
+    id: string;
+    "aria-invalid": boolean;
+    "aria-describedby": string | undefined;
+    className: string;
+  }) => ReactNode;
+};
+
+const inputStyles =
+  "w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 transition-colors focus:border-forest";
+
+/**
+ * Enveloppe un champ de formulaire : étiquette, aide, message d'erreur.
+ *
+ * Le champ est passé en fonction (`children`) pour recevoir les attributs
+ * d'accessibilité déjà calculés — `aria-describedby` doit pointer à la fois
+ * vers l'aide et vers l'erreur quand les deux sont présentes.
+ */
+export default function Field({ id, label, optional, hint, error, children }: FieldProps) {
+  const hintId = hint ? `${id}-hint` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+
+  return (
+    <div>
+      <label htmlFor={id} className="mb-[6px] block text-[14px] font-semibold">
+        {label}
+        {optional && (
+          <span className="ml-2 font-normal text-ink-muted">({booking.optionalMark})</span>
+        )}
+      </label>
+
+      {hint && (
+        <p id={hintId} className="mb-2 text-[13px] leading-[1.5] text-ink-muted">
+          {hint}
+        </p>
+      )}
+
+      {children({
+        id,
+        "aria-invalid": Boolean(error),
+        "aria-describedby": describedBy,
+        className: `${inputStyles} ${error ? "border-error" : "border-line-strong"}`,
+      })}
+
+      {error && (
+        <p id={errorId} role="alert" className="mt-[6px] text-[13px] font-medium text-error">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

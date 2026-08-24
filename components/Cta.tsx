@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { contact, cta } from "@/lib/content";
-import Button from "@/components/ui/Button";
+import BookingButton from "@/components/booking/BookingButton";
 
 /**
  * Bloc d'appel à l'action : carte claire posée sur une photo de fond.
@@ -29,10 +29,10 @@ export default function Cta() {
             </h2>
             <p className="mb-[26px] text-[15.5px] leading-[1.6] text-ink-soft">{contact.text}</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Button href={cta.book.href}>{cta.book.label}</Button>
-              <Button href={cta.profile.href} variant="secondary">
+              <BookingButton>{cta.book.label}</BookingButton>
+              <BookingButton variant="profile" style="secondary">
                 {cta.profile.label}
-              </Button>
+              </BookingButton>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { cta, hero } from "@/lib/content";
-import Button from "@/components/ui/Button";
+import BookingButton from "@/components/booking/BookingButton";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Figure from "@/components/ui/Figure";
@@ -22,10 +22,10 @@ export default function Hero() {
             {hero.text}
           </p>
           <div className="mb-[18px] flex flex-wrap gap-3">
-            <Button href={cta.bookHero.href}>{cta.bookHero.label}</Button>
-            <Button href={cta.profile.href} variant="secondary">
+            <BookingButton>{cta.bookHero.label}</BookingButton>
+            <BookingButton variant="profile" style="secondary">
               {cta.profile.label}
-            </Button>
+            </BookingButton>
           </div>
           <p className="text-[13px] text-ink-muted">{hero.note}</p>
         </div>

@@ -1,4 +1,5 @@
 import { services } from "@/lib/content";
+import BookingButton from "@/components/booking/BookingButton";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Figure from "@/components/ui/Figure";
@@ -38,12 +39,9 @@ export default function Services() {
               </div>
               {/* `whitespace-normal` : les libellés longs passent à la ligne
                   au lieu de déborder de la carte sur les écrans étroits. */}
-              <Button
-                href={item.action.href}
-                className="mt-[14px] w-full whitespace-normal px-4! text-[14.5px]"
-              >
+              <BookingButton className="mt-[14px] w-full whitespace-normal px-4! text-[14.5px]">
                 {item.action.label}
-              </Button>
+              </BookingButton>
             </li>
           ))}
         </ul>

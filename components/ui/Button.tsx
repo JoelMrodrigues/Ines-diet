@@ -5,7 +5,8 @@ type Variant = "primary" | "secondary";
 type Size = "sm" | "md";
 
 type ButtonProps = {
-  href: string;
+  /** Avec `href` : rend un lien. Sans : rend un vrai `<button>`. */
+  href?: string;
   children: ReactNode;
   variant?: Variant;
   size?: Size;
@@ -38,12 +39,21 @@ export default function Button({
   className = "",
   onClick,
 }: ButtonProps) {
+  const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+
+  /* Un bouton qui ouvre une fenêtre n'est pas un lien : il doit rester un
+     `<button>`, sans quoi il apparaît comme un lien mort aux lecteurs
+     d'écran et au clic droit « ouvrir dans un nouvel onglet ». */
+  if (!href) {
+    return (
+      <button type="button" onClick={onClick} className={classes}>
+        {children}
+      </button>
+    );
+  }
+
   return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-    >
+    <Link href={href} onClick={onClick} className={classes}>
       {children}
     </Link>
   );

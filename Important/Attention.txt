@@ -1,0 +1,1 @@
+Inès est professionnelle de santé. Si le formulaire propose un champ « motif de consultation », on collecte des données de santé — catégorie protégée par l'article 9 du RGPD, avec des obligations lourdes derrière (hébergeur certifié santé, registre de traitement).

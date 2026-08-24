@@ -198,6 +198,61 @@ export const testimonials = [
   },
 ] as const;
 
+/**
+ * Textes de la modale de demande de rendez-vous.
+ *
+ * ⚠️ RGPD — Inès est professionnelle de santé. Un champ « motif de
+ * consultation » ferait entrer des données de santé (article 9 du RGPD)
+ * dans le formulaire, avec des obligations lourdes derrière : hébergeur
+ * certifié HDS, registre de traitement. Le formulaire sert donc uniquement
+ * à organiser un rendez-vous, jamais à décrire une situation médicale.
+ */
+export const booking = {
+  /* Deux entrées possibles vers le même formulaire, avec une accroche adaptée. */
+  intro: {
+    book: {
+      title: "Demander un rendez-vous",
+      text: "Laissez-moi vos coordonnées et vos disponibilités : je vous recontacte sous 24 h pour fixer la séance.",
+    },
+    profile: {
+      title: "Renseigner mon profil",
+      text: "Quelques informations pour préparer notre première séance. Je reviens vers vous sous 24 h.",
+    },
+  },
+  fields: {
+    name: { label: "Nom et prénom", placeholder: "Marie Dupont" },
+    email: { label: "Adresse e-mail", placeholder: "marie.dupont@exemple.fr" },
+    phone: { label: "Téléphone", placeholder: "06 12 34 56 78", optional: true },
+    availability: {
+      label: "Vos disponibilités",
+      placeholder: "En semaine après 18 h, ou le samedi matin",
+      optional: true,
+    },
+    message: {
+      label: "Message",
+      placeholder: "Une question sur le déroulé, le remboursement…",
+      optional: true,
+      /* Mention volontaire : voir la note RGPD ci-dessus. */
+      hint: "Merci de ne pas détailler ici votre situation médicale : nous en parlerons ensemble lors de la consultation.",
+    },
+    consent: {
+      label:
+        "J'accepte que mes coordonnées soient utilisées pour être recontacté·e au sujet de ma demande.",
+      hint: "Vos informations servent uniquement à organiser ce rendez-vous et ne sont transmises à personne.",
+    },
+  },
+  submit: { idle: "Envoyer ma demande", pending: "Envoi en cours…" },
+  success: {
+    title: "Demande envoyée",
+    text: "Merci ! Je reviens vers vous sous 24 h pour convenir d'un créneau.",
+    close: "Fermer",
+  },
+  /* Affiché si l'envoi échoue, pour ne jamais laisser un patient sans recours. */
+  fallback: "Si le problème persiste, écrivez-moi directement à contact@ines-diet.fr.",
+  optionalMark: "facultatif",
+  closeLabel: "Fermer la fenêtre",
+} as const;
+
 export const contact = {
   title: "Prête à démarrer votre suivi ?",
   text: "Réservez votre première téléconsultation ou posez-moi vos questions — je vous réponds rapidement.",
