@@ -2,7 +2,6 @@ import BookingProvider from "@/components/booking/BookingProvider";
 import About from "@/components/About";
 import Cta from "@/components/Cta";
 import Expertise from "@/components/Expertise";
-import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -25,7 +24,9 @@ export default function HomePage() {
         <Expertise />
         <Services />
         <Testimonials />
-        <Faq />
+        {/* Les questions fréquentes ont leur propre page : `/faq`, atteinte
+            par « Besoin d'aide » dans le menu. Elles allongeaient l'accueil
+            sans servir la majorité des visiteurs. */}
         <Cta />
       </main>
       <Footer />

@@ -14,7 +14,7 @@ export default function Cta() {
     <section id="contact" aria-labelledby="contact-title" className="scroll-anchor">
       {/* `contact-band` (globals.css) donne au bloc la hauteur d'écran restante,
           et `items-center` centre la carte dedans. */}
-      <div className="contact-band relative mx-auto flex max-w-[1080px] items-center overflow-hidden bg-forest">
+      <div className="contact-band section-block relative my-6 flex items-center overflow-hidden rounded-block bg-forest">
         {background && (
           <Image
             src={background}

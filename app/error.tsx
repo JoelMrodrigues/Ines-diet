@@ -22,12 +22,14 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
           Quelque chose a coincé.
         </h1>
         <p className="mx-auto mb-8 max-w-[48ch] text-base leading-[1.7] text-ink-soft">
-          Désolé pour la gêne. Vous pouvez réessayer ; si le problème persiste, {booking.fallback}
+          {/* `booking.fallback` commence déjà par « Si le problème persiste » :
+              enchaîner sur la même amorce afficherait la phrase en double. */}
+          Désolé pour la gêne. Vous pouvez réessayer. {booking.fallback}
         </p>
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center justify-center rounded-full bg-forest px-7 py-4 text-[15px] font-bold text-white transition-colors hover:bg-[#345030]"
+          className="inline-flex items-center justify-center rounded-full bg-forest px-7 py-4 text-[15px] font-bold text-white transition-colors hover:bg-forest-hover"
         >
           Réessayer
         </button>

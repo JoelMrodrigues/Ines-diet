@@ -2,12 +2,27 @@ import { faq, services, site } from "@/lib/content";
 import { siteUrl } from "@/lib/site-config";
 
 /**
+ * Sérialise un bloc JSON-LD.
+ *
+ * `JSON.stringify` échappe déjà les guillemets ; on neutralise en plus la
+ * séquence `</` qui pourrait fermer la balise script prématurément.
+ */
+function JsonLd({ data }: { data: object }) {
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}
+
+/**
  * Données structurées schema.org, au format JSON-LD.
  *
  * Ce bloc invisible décrit l'activité dans un langage que Google comprend :
- * de quel type de professionnel il s'agit, quelles prestations, à quels prix,
- * et les réponses aux questions fréquentes. C'est ce qui permet d'apparaître
- * avec des informations enrichies dans les résultats de recherche.
+ * de quel type de professionnel il s'agit, quelles prestations et à quels
+ * prix. C'est ce qui permet d'apparaître avec des informations enrichies dans
+ * les résultats de recherche.
+ *
+ * Les questions fréquentes sont décrites à part, par `FaqStructuredData` :
+ * un bloc `FAQPage` doit être posé sur la page qui affiche réellement les
+ * questions — depuis qu'elles ont leur page, ce n'est plus l'accueil.
  */
 export default function StructuredData() {
   const data = {
@@ -37,23 +52,33 @@ export default function StructuredData() {
           priceCurrency: "EUR",
         })),
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${siteUrl}/#faq`,
-        mainEntity: faq.items.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
-      },
     ],
   };
 
-  /* `JSON.stringify` échappe déjà les guillemets ; on neutralise en plus la
-     séquence `</` qui pourrait fermer la balise script prématurément. */
-  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return <JsonLd data={data} />;
+}
 
-  return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
-  );
+/**
+ * Questions fréquentes, pour la page `/faq` uniquement.
+ *
+ * C'est ce bloc qui permet à Google d'afficher les questions directement dans
+ * ses résultats. `about` le rattache à la fiche du cabinet décrite sur
+ * l'accueil, pour que les deux pages soient comprises comme un même site.
+ */
+export function FaqStructuredData() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${siteUrl}/faq`,
+    url: `${siteUrl}/faq`,
+    name: faq.metaTitle,
+    about: { "@id": `${siteUrl}/#cabinet` },
+    mainEntity: faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
+  return <JsonLd data={data} />;
 }

@@ -38,12 +38,24 @@ export const site = {
 /* Pas d'entrée « Tarifs » : les prix sont sur les cartes de « Mes services ».
    Deux liens vers la même section, c'est un doublon qui fait douter le
    visiteur (« ai-je déjà cliqué ? ») plus qu'il ne l'aide. */
+/* L'ordre suit celui des sections dans `app/page.tsx`. Un menu qui annonce
+   « Mes services » avant « Expertise » alors que la page fait l'inverse
+   donne l'impression d'avoir raté un bloc en défilant.
+
+   « Besoin d'aide » vient en dernier, après les ancres : ce n'est pas une
+   section de l'accueil mais une page à part (`/faq`). Le libellé est
+   volontairement plus accueillant que « FAQ » — on s'adresse à quelqu'un qui
+   hésite, pas à un moteur de recherche.
+
+   Les ancres commencent par `/` : depuis `/faq`, un simple `#services`
+   chercherait la section dans la page FAQ et ne ferait rien. `/#services`
+   ramène à l'accueil puis descend, et fonctionne aussi depuis l'accueil. */
 export const nav = [
-  { label: "Mon approche", href: "#mon-approche" },
-  { label: "Mes services", href: "#services" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Mon approche", href: "/#mon-approche" },
+  { label: "Expertise", href: "/#expertise" },
+  { label: "Mes services", href: "/#services" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Besoin d'aide", href: "/faq" },
 ] as const;
 
 /** Libellés des boutons d'action : tous ouvrent la modale de rendez-vous. */
@@ -220,7 +232,11 @@ export const testimonials = [
 ] as const;
 
 /**
- * Questions fréquentes.
+ * Questions fréquentes — page `/faq`, accessible par « Besoin d'aide ».
+ *
+ * Elle a quitté l'accueil : six questions dépliées allongeaient la page sans
+ * servir la majorité des visiteurs, qui viennent pour prendre rendez-vous.
+ * Ceux qui hésitent la trouvent dans le menu.
  *
  * Double intérêt : rassurer les visiteurs hésitants, et alimenter le
  * référencement — Google affiche ces questions directement dans ses
@@ -230,8 +246,15 @@ export const testimonials = [
  * en particulier celles qui touchent au remboursement et à l'annulation.
  */
 export const faq = {
-  title: "Questions fréquentes",
+  /* Titre affiché en haut de la page (son `<h1>`). */
+  title: "Besoin d'aide ?",
   subtitle: "Tout ce qu'on me demande avant une première séance.",
+  /* Titre de l'onglet et du résultat Google. Volontairement différent du
+     `<h1>` : « questions fréquentes » est ce que les gens tapent dans un
+     moteur de recherche, « besoin d'aide » ne l'est pas. */
+  metaTitle: "Questions fréquentes",
+  metaDescription:
+    "Déroulé d'une téléconsultation, remboursement par la mutuelle, ordonnance, nombre de séances, annulation : les réponses aux questions posées avant une première consultation de diététique.",
   items: [
     {
       question: "Comment se déroule une téléconsultation ?",

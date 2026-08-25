@@ -14,9 +14,10 @@ const tones: Record<(typeof expertise.items)[number]["tone"], string> = {
 export default function Expertise() {
   return (
     <section id="expertise" aria-labelledby="expertise-title" className="scroll-anchor">
-      {/* `border-y` : un filet net referme le bandeau coloré en haut et en bas,
-          pour qu'on voie où la section commence et où elle finit. */}
-      <div className="mx-auto max-w-[1080px] border-y border-line bg-mint">
+      {/* Carte arrondie détachée du fond crème, et non plus bandeau pleine
+          largeur : le filet en fait le tour, et la marge de 24 px la sépare
+          de la section voisine. Même traitement pour Services, FAQ et Contact. */}
+      <div className="section-block my-6 rounded-block border border-line bg-mint">
         <Container className="py-16 text-center sm:py-20">
           <Reveal>
             <h2

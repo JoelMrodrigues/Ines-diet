@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { cta, nav, site } from "@/lib/content";
@@ -16,6 +17,12 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const close = () => setOpen(false);
+
+  /* Repère « vous êtes ici ». Ne concerne que « Besoin d'aide » : les autres
+     entrées sont des ancres de l'accueil (`/#services`), qui ne correspondent
+     jamais à un chemin. `aria-current` l'annonce aux lecteurs d'écran, et la
+     couleur le montre — jamais l'un sans l'autre (WCAG 1.4.1). */
+  const pathname = usePathname();
 
   /* L'en-tête se compacte dès qu'on quitte le haut de page, pour que le
      bouton « Prendre rendez-vous » reste accessible tout du long.
@@ -38,9 +45,12 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  /* `rounded-b-edge` : le bas de l'en-tête est arrondi, comme les
+     sections-cartes de la page. Le menu mobile déplié reprend le même rayon
+     plus bas — sinon ses angles droits repasseraient par-dessus. */
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-line transition-shadow ${
+      className={`sticky top-0 z-40 rounded-b-edge border-b border-line transition-shadow ${
         scrolled ? "bg-cream/90 shadow-[0_1px_12px_rgba(60,50,30,0.06)] backdrop-blur-sm" : "bg-cream"
       }`}
     >
@@ -68,7 +78,10 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="nav-link text-sm text-ink-soft transition-colors hover:text-forest"
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={`nav-link text-sm transition-colors hover:text-forest ${
+                pathname === item.href ? "text-forest" : "text-ink-soft"
+              }`}
             >
               {item.label}
             </Link>
@@ -79,7 +92,7 @@ export default function Header() {
         {/* Bouton menu mobile (44px : zone tactile confortable) */}
         <button
           type="button"
-          className="btn-motion flex h-11 w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border border-line-button hover:border-forest hover:bg-sage-soft active:bg-[#dae2d5] lg:hidden"
+          className="btn-motion flex h-11 w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border border-line-button hover:border-forest hover:bg-sage-soft active:bg-sage-soft-deep lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -108,7 +121,7 @@ export default function Header() {
            puisse l'atteindre. Il défile désormais tout seul.
            `dvh` = hauteur réellement visible, barres du navigateur déduites ;
            on retire 4,5rem, la hauteur de l'en-tête au-dessus. */
-        className={`max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-cream lg:hidden ${
+        className={`max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain rounded-b-edge border-t border-line bg-cream lg:hidden ${
           open ? "" : "hidden"
         }`}
       >
@@ -117,7 +130,13 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-2 py-3 text-base text-ink-soft transition-colors hover:bg-sage-soft hover:text-forest active:bg-[#dae2d5]"
+              aria-current={pathname === item.href ? "page" : undefined}
+              /* Menu mobile : pas de filet ici (les entrées sont empilées),
+                 donc la graisse prend le relais de la couleur comme second
+                 repère — voir `.nav-link[aria-current]` dans globals.css. */
+              className={`rounded-lg px-2 py-3 text-base transition-colors hover:bg-sage-soft hover:text-forest active:bg-sage-soft-deep ${
+                pathname === item.href ? "font-semibold text-forest" : "text-ink-soft"
+              }`}
               onClick={close}
             >
               {item.label}

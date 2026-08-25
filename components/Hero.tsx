@@ -16,7 +16,7 @@ export default function Hero() {
               dans un entre-deux où le titre est trop gros pour sa colonne. */}
           <h1
             id="hero-title"
-            className="mb-5 font-serif text-[clamp(2.125rem,6.4vw,3.5rem)] leading-[1.06] tracking-[-0.01em] text-pretty"
+            className="mb-5 font-serif text-[clamp(2.125rem,4.4vw,3.5rem)] leading-[1.06] tracking-[-0.01em] text-pretty"
           >
             {hero.title.before}
             <em>{hero.title.em}</em>

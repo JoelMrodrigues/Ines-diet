@@ -9,19 +9,23 @@ import Reveal from "@/components/ui/Reveal";
  * assuré par le navigateur, sans une ligne de JavaScript, et l'accessibilité
  * clavier fonctionne d'office. Le contenu reste lisible par Google même
  * replié.
+ *
+ * Ne sert plus que sur la page `/faq`, dont il est le contenu principal :
+ * son titre est donc un `<h1>`, et non un `<h2>` de section. Ni `id` ni
+ * `scroll-anchor` — plus aucun lien ne vise une ancre `#faq`.
  */
 export default function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-anchor">
-      <div className="mx-auto max-w-[1080px] border-y border-line bg-sand">
+    <section aria-labelledby="faq-title">
+      <div className="section-block my-6 rounded-block border border-line bg-sand">
         <Container className="py-16 sm:py-20">
           <Reveal>
-            <h2
+            <h1
               id="faq-title"
               className="mb-2 text-center font-serif text-[clamp(1.75rem,5vw,2.25rem)]"
             >
               {faq.title}
-            </h2>
+            </h1>
             <p className="mx-auto mb-8 max-w-[52ch] text-center text-[15.5px] text-ink-soft">
               {faq.subtitle}
             </p>

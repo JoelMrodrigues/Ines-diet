@@ -41,7 +41,7 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
         <button
           type="button"
           onClick={onSuccess}
-          className="btn-motion cursor-pointer rounded-full bg-forest px-7 py-3 text-[15px] font-bold text-white hover:bg-[#345030] hover:shadow-[0_8px_18px_-8px_rgba(63,92,58,0.75)] active:bg-[#2c4228]"
+          className="btn-motion cursor-pointer rounded-full bg-forest px-7 py-3 text-[15px] font-bold text-white hover:bg-forest-hover hover:shadow-[0_8px_18px_-8px_rgba(63,92,58,0.75)] active:bg-forest-active"
         >
           {booking.success.close}
         </button>
@@ -192,7 +192,7 @@ export default function BookingForm({ onSuccess }: { onSuccess: () => void }) {
       <button
         type="submit"
         disabled={pending}
-        className="btn-motion w-full cursor-pointer rounded-full bg-forest py-4 text-[15px] font-bold text-white hover:bg-[#345030] hover:shadow-[0_8px_18px_-8px_rgba(63,92,58,0.75)] active:bg-[#2c4228] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+        className="btn-motion w-full cursor-pointer rounded-full bg-forest py-4 text-[15px] font-bold text-white hover:bg-forest-hover hover:shadow-[0_8px_18px_-8px_rgba(63,92,58,0.75)] active:bg-forest-active disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
       >
         {pending ? booking.submit.pending : booking.submit.idle}
       </button>

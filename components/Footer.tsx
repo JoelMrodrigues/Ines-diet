@@ -10,8 +10,10 @@ import Container from "@/components/ui/Container";
  * au-dessus.
  */
 export default function Footer() {
+  /* `rounded-t-edge` : le haut du pied de page est arrondi, en écho au bas de
+     l'en-tête — la page est encadrée par deux bords adoucis. */
   return (
-    <footer className="border-t border-line bg-sand">
+    <footer className="rounded-t-edge border-t border-line bg-sand">
       <Container className="flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-serif text-xl">

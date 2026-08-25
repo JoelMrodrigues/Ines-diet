@@ -9,7 +9,8 @@
   --color-cream: #fdfbf7;      /* fond de page */
   --color-sand: #f7f4ed;       /* bandeau arguments */
   --color-sand-deep: #f2efe7;  /* section tarifs */
-  --color-sage-soft: #e6ebe2;  /* pastilles icônes */
+  --color-sage-soft: #e6ebe2;  /* pastilles icônes, survol du bouton secondaire */
+  --color-sage-soft-deep: #dae2d5;  /* appui (clic) du bouton secondaire */
   --color-mint: #eef3ec;       /* fond section Expertise */
 
   /* Teintes des 4 cartes Expertise */
@@ -33,6 +34,10 @@
   /* Marque */
   --color-forest: #3f5c3a;     /* vert principal */
   --color-sage: #7d9773;       /* vert secondaire */
+  /* Les deux états du bouton vert. L'export les donne en hex sans les nommer :
+     on les nomme ici pour qu'aucun composant n'ait plus à écrire la valeur. */
+  --color-forest-hover: #345030;   /* survol */
+  --color-forest-active: #2c4228;  /* appui (clic) */
 
   /* Textes */
   --color-ink: #232520;
@@ -47,6 +52,16 @@
 
   /* Ombre douce des cartes détachées du fond */
   --shadow-card: 0 8px 24px rgba(60, 50, 30, 0.08);
+
+  /* ── Rayons ──────────────────────────────────────────────────────────
+     Les sections colorées ne sont plus des bandeaux pleine largeur collés
+     les uns aux autres : chacune est une carte arrondie, posée sur le fond
+     crème et séparée de sa voisine. D'où trois rayons, du plus grand
+     conteneur au plus petit.
+     Utilisation : `rounded-block`, `rounded-t-edge`, `rounded-card`. */
+  --radius-block: 28px; /* section-carte : Expertise, Services, FAQ, Contact */
+  --radius-edge: 24px;  /* en-tête et pied de page, du côté du contenu */
+  --radius-card: 20px;  /* carte posée dans une section */
 }
 
 /* Hauteur de l'en-tête une fois compacté (44 px de contenu + 2×12 px de
@@ -250,6 +265,14 @@ dialog::backdrop {
     transform: scaleX(1);
   }
 
+  /* Page en cours de consultation : le filet reste déroulé en permanence.
+     La couleur verte seule ne suffirait pas — `ink-soft` et `forest` sont
+     deux gris-verts très proches, et WCAG 1.4.1 interdit de faire porter
+     une information par la seule couleur. */
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
   /* Le réglage système « animations réduites » supprime déjà les durées ;
      ici on supprime aussi le déplacement, sans quoi il surviendrait d'un
      coup au lieu de glisser. */
@@ -257,6 +280,43 @@ dialog::backdrop {
     .btn-motion:hover,
     .btn-motion:active {
       transform: none;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Gabarit des sections-cartes (Expertise, Services, FAQ, Contact) et du
+     bandeau d'arguments : largeur de la colonne + gouttière latérale.
+
+     La gouttière est un ajout à l'export, qui n'avait pas traité le petit
+     écran. Sans elle, sous 1080 px les blocs touchent le bord de l'écran, et
+     deux défauts apparaissent :
+       · leurs angles de 28 px se coupent contre la vitre au lieu de se lire
+         comme une carte posée sur le fond crème ;
+       · surtout, les coins arrondis de l'en-tête collant ne sont pas peints :
+         un bloc coloré qui défile dessous s'y voit en deux petits triangles.
+     La gouttière glisse du crème sous ces coins et règle les deux.
+
+     Le retour au centrage attend 1128 px (1080 + deux fois 24) : à 1024 px la
+     colonne est encore plus étroite que son maximum, `auto` ne produirait
+     aucune marge et l'encoche reviendrait.
+
+     La marge verticale n'est pas ici : les sections colorées l'ajoutent avec
+     `my-6`, le bandeau d'arguments n'en veut pas.
+  ---------------------------------------------------------------- */
+  .section-block {
+    max-width: 1080px;
+    margin-inline: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .section-block {
+      margin-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 70.5rem) {
+    .section-block {
+      margin-inline: auto;
     }
   }
 

@@ -16,5 +16,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      /* Page « Besoin d'aide ». Indexable, elle : contrairement aux pages
+         légales, elle répond à de vraies recherches (« diététicienne
+         remboursée ? », « comment se passe une téléconsultation ? »). */
+      url: `${siteUrl}/faq`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
 }

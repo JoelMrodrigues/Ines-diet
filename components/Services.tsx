@@ -8,13 +8,11 @@ import Reveal from "@/components/ui/Reveal";
 export default function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="scroll-anchor">
-      {/* Bandeau sable soutenu : la section se détache du vert pâle de
-          « Expertise » juste au-dessus et du fond crème juste en dessous, et
-          les cartes blanches y ressortent davantage.
-          `border-b` seulement : le haut est déjà fermé par le filet du bas
-          de la section précédente — deux bordures collées feraient un trait
-          deux fois plus épais. */}
-      <div className="mx-auto max-w-[1080px] border-b border-line bg-sand-deep">
+      {/* Sable soutenu : la carte se détache du vert pâle d'« Expertise »
+          juste au-dessus et du fond crème, et les cartes blanches y
+          ressortent davantage. Bordure complète : chaque section-carte est
+          désormais fermée sur ses quatre côtés (voir `Expertise`). */}
+      <div className="section-block my-6 rounded-block border border-line bg-sand-deep">
         <Container className="py-16 sm:py-20">
           <Reveal>
             <h2

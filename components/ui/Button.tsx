@@ -27,14 +27,14 @@ const variants: Record<Variant, string> = {
   /* Vert plein — bouton principal. Au survol : vert plus foncé et une ombre
      verte diffuse qui le décolle du fond ; au clic, il fonce encore. */
   primary:
-    "bg-forest text-white font-bold shadow-[0_1px_2px_rgba(35,37,32,0.10)] hover:bg-[#345030] hover:text-white hover:shadow-[0_8px_18px_-8px_rgba(63,92,58,0.75)] active:bg-[#2c4228]",
+    "bg-forest text-white font-bold shadow-[0_1px_2px_rgba(35,37,32,0.10)] hover:bg-forest-hover hover:text-white hover:shadow-[0_8px_18px_-8px_rgba(63,92,58,0.75)] active:bg-forest-active",
   /* Contour — bouton secondaire. `line-button` est plus foncé que le filet
      décoratif `line-strong` : un contour de bouton doit rester perceptible
      (WCAG 1.4.11, contraste minimum 3:1).
      Au survol, le fond se teinte de vert clair : sur un bouton blanc/beige,
      le seul changement de contour ne se remarquait pas. */
   secondary:
-    "border border-line-button text-forest font-semibold hover:border-forest hover:bg-sage-soft hover:text-forest hover:shadow-[0_6px_16px_-10px_rgba(63,92,58,0.7)] active:bg-[#dae2d5]",
+    "border border-line-button text-forest font-semibold hover:border-forest hover:bg-sage-soft hover:text-forest hover:shadow-[0_6px_16px_-10px_rgba(63,92,58,0.7)] active:bg-sage-soft-deep",
 };
 
 const sizes: Record<Size, string> = {
