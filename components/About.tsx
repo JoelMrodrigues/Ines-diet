@@ -14,7 +14,9 @@ export default function About() {
             src={approach.image.src}
             alt={approach.image.alt}
             caption={approach.image.caption}
-            objectPosition="object-[center_25%]"
+            /* Photo du 01/09/2026 : visage au centre du cadre, le cadrage
+               par défaut (centre) convient. L'ancienne photo, cadrée plus
+               haut, demandait `object-[center_25%]`. */
             sizes="(min-width: 768px) 420px, 100vw"
             /* Hauteur fluide : voir le même choix dans `Hero`. */
             className="h-[clamp(280px,62vw,440px)] rounded-[20px]"

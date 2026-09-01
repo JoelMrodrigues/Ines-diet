@@ -11,7 +11,8 @@ type FigureProps = {
   className?: string;
   /** Taille rendue, pour que Next.js serve la bonne résolution. */
   sizes?: string;
-  /** `true` pour la seule image visible d'emblée (le hero) : elle se charge en priorité. */
+  /** `true` pour une image visible d'emblée, sans défilement : elle se charge en priorité.
+   *  (Plus utilisé sur l'accueil depuis le retrait de la photo du hero, 01/09/2026.) */
   priority?: boolean;
   /** Cadrage de la photo dans son cadre (ex. "object-top" pour un portrait). */
   objectPosition?: string;

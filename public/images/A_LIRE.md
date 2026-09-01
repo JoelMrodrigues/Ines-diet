@@ -1,12 +1,12 @@
 # Images du site
 
-Les 10 photos de la maquette sont en place. Elles ont été extraites du fichier
+Les photos de la maquette ont été extraites du fichier
 `Maquette Ines Diet - Cabinet doux.html`, où elles étaient encodées dans le document.
 
 | Fichier                             | Où sur le site                          | Sujet                                 |
 | ----------------------------------- | --------------------------------------- | ------------------------------------- |
-| `hero-aliments.png`                 | Hero (grande image à droite)            | Plateau d'aliments (saumon, légumes…) |
-| `portrait-ines.jpg`                 | Mon approche                            | Portrait d'Inès                       |
+| `hero-aliments.png`                 | **Plus utilisée** (retirée du hero le 01/09/2026, conservée au cas où) | Plateau d'aliments (saumon, légumes…) |
+| `portrait-ines.jpg`                 | Mon approche                            | Portrait d'Inès (photo du 01/09/2026, sur fond d'arbre) |
 | `expertise-perte-de-poids.png`      | Expertise, carte 1                      | Tacos                                 |
 | `expertise-gain-musculaire.png`     | Expertise, carte 2                      | Œufs au plat + jus d'orange           |
 | `expertise-maladie-coeliaque.png`   | Expertise, carte 3                      | Bagels                                |

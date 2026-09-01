@@ -74,13 +74,9 @@ export const hero = {
     after: ", durablement.",
   },
   text: "Accompagnement nutritionnel personnalisé pour une santé durable et un bien-être optimal, accessible à distance.",
-  note: "Réponse sous 24 h · Bilan complet 1 h — 35 €",
-  badge: { value: "100 %", label: "à distance, partout en France" },
-  image: {
-    src: "/images/hero-aliments.png",
-    alt: "Aliments frais et variés : légumes, poisson, fruits secs et céréales",
-    caption: "plateau d'aliments frais",
-  },
+  /* Le « 100 % à distance » était un badge posé sur la photo du hero ;
+     la photo retirée, l'information rejoint cette ligne. */
+  note: "100 % à distance, partout en France · Réponse sous 24 h · Bilan complet 1 h — 35 €",
 } as const;
 
 export const highlights = [

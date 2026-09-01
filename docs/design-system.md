@@ -197,6 +197,13 @@ L'ensemble est un bloc arrondi de 20 px, bordé et rogné.
 
 Posé en débord de la photo du hero, **jamais ailleurs**.
 
+**Écart assumé par rapport à l'export (01/09/2026) :** la photo du hero a été
+retirée à la demande d'Inès. Le hero est donc une seule colonne de texte
+(bornée à 46 rem) et le badge, qui n'avait de sens que posé sur la photo, a
+disparu avec elle : son message « 100 % à distance, partout en France » est
+passé dans la ligne de note sous les boutons. Si une photo revient dans le
+hero, remettre le badge tel que décrit ci-dessus.
+
 ### Accordéon FAQ
 
 Balises natives `<details>` / `<summary>` : clavier et référencement gratuits.
